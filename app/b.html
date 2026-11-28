@@ -867,6 +867,54 @@ function thChips(L,on){on=on||0;return '<div class="thk thk2" id="thK">'+THF.map
 function thLog(L){if(!L.length)return '<div class="muted" style="padding:14px">Nothing of this kind for this truck</div>';const RL={ADMIN:'Admin',WORKSHOP:'Workshop',OPS:'Ops',GATE:'Gate',MGMT:'Management'};let h='<table class="thT"><colgroup><col style="width:78px"><col style="width:210px"><col></colgroup>',day='';
  L.forEach(l=>{const s=String(l.Time||''),iso=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s),k=iso?s.slice(0,10):'';if(iso&&k!==day){day=k;let lab=k;try{lab=new Date(k+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})}catch(e){}h+='<tr class="thDy"><th colspan="3">'+esc(lab)+'</th></tr>'}
   h+='<tr class="thE" style="--k:'+thKind(l)+'"><td class="thTm">'+(iso?s.slice(11,16):esc(ft(l.Time)))+'</td><td class="thW">'+esc(l.By||'')+' <span>'+esc(RL[l.Role]||l.Role||'')+'</span></td><td class="thD">'+esc(l.Detail).replace(/photo \[([PB]\d+)\]/g,(m,id)=>'<a href="#" onclick="showPh(\''+id+'\',this);return false">📷 view photo</a>')+'</td></tr>'});return h+'</table>'}
+/* v556 (Ali 28 Nov, doc 271 A): the truck story as a chain – each step with time, who and the gap since the step before; long gaps in red */
+const TCK={IN:['🚧','Gate IN','#2D4F6E'],OUT:['🚚','Gate OUT','#2D4F6E'],ARR:['📥','Arrived – not checked','#E39B26'],UR:['🔧','Under repair','#E39B26'],MAJ:['🛠','Major repair','#E39B26'],PM:['🛢','Service','#E39B26'],READY:['✅','Workshop ready','#2E9B57'],CONF:['👍','Ops confirmed','#2E9B57'],RB:['⚠️','Road breakdown','#178F9C'],FIX:['🧰','Fixed on road','#2E9B57'],ACC:['💥','Accident','#C9302C'],RET:['↩','Returned by Ops','#C9302C'],ESC:['🚨','Left yard – not ready','#C9302C'],SWAP:['🔁','Swap','#7A4FB5']};
+function thStepK(l,pk){const a=String(l.Action||''),d=String(l.Detail||'').replace(/^[^A-Za-z0-9]+/,'');
+ if(/^(COMMENT|JCP|TRAILER|LDC|TYD|DRIVER|JC|NOTE)$/.test(a)||/update:/.test(d))return '';
+ if(a==='SWAP')return 'SWAP';
+ if(a==='GATE')return /Passed near/i.test(d)?'':/left yard while|went out before/i.test(d)?'ESC':/Gate IN/i.test(d)?'IN':/Gate OUT/i.test(d)?'OUT':'';
+ if(a==='BD'||/Road breakdown reported/i.test(d))return 'RB';
+ if(/returned by Ops/i.test(d)&&a==='OPS')return 'RET';
+ if(/Ops confirmed/i.test(d))return 'CONF';
+ if(a!=='WS')return '';
+ if(/repaired on road|towed|brought to the yard|arrived in the yard/i.test(d))return 'FIX';
+ if(/^Road breakdown/i.test(d))return 'RB';
+ if(/^Accident/i.test(d))return 'ACC';
+ if(/^Under repair/i.test(d))return 'UR';
+ if(/^Major repair/i.test(d))return 'MAJ';
+ if(/^(PM \/ service|Service)/i.test(d))return 'PM';
+ if(/^(Workshop ready|Ready)/i.test(d))return 'READY';
+ if(/^Arrived/i.test(d))return 'ARR';
+ if(/^Working/i.test(d)&&pk==='RB')return 'FIX';
+ return ''}
+function thSteps(L){const A=(L||[]).filter(l=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(l.Time||''))).slice().sort((a,b)=>String(a.Time).localeCompare(String(b.Time))),S=[];
+ A.forEach(l=>{const d=String(l.Detail||''),pv=S[S.length-1];
+  if(l.Action==='NOTE'){const m=d.match(/Section done:\s*([A-Za-z]+)/);if(m&&pv&&/^(UR|MAJ|PM|ACC)$/.test(pv.k)&&pv.sec.indexOf(m[1])<0)pv.sec.push(m[1]);return}
+  const k=thStepK(l,pv?pv.k:'');if(!k||(pv&&pv.k===k&&k!=='IN'&&k!=='OUT'&&k!=='SWAP'))return;
+  let x='';if(k==='IN'||k==='OUT')x=[/\bLoaded\b/i.test(d)?'Loaded':/\bEmpty\b/i.test(d)?'Empty':'',/auto from GPS/i.test(d)?'📡 from GPS':''].filter(Boolean).join(' · ');
+  else if(/^(UR|MAJ|PM|ACC|READY)$/.test(k)){const m=d.match(/JC-\d+-\d+/);x=m?m[0]:''}
+  else if(k!=='CONF'&&k!=='FIX'){x=(d.split(' · ')[1]||'').trim();if(x.length>60)x=x.slice(0,58)+'…'}
+  S.push({k:k,t:new Date(l.Time).getTime(),tm:l.Time,by:l.By||'',x:x,sec:[],tow:k==='FIX'&&/towed|brought to the yard/i.test(d)})});
+ return S}
+function thGapR(a,b,h){if(a.k==='IN'||a.k==='ARR')return /^(UR|MAJ|PM|ACC)$/.test(b.k)&&h>2;if(a.k==='READY')return h>(b.k==='CONF'?3:12);if(a.k==='CONF')return b.k==='OUT'&&h>12;if(a.k==='UR'||a.k==='PM')return b.k==='READY'&&h>24;return a.k==='RB'&&h>4}
+function thSum(S,L,t){const d30=Date.now()-30*864e5,n=k=>S.filter(s=>s.k===k&&s.t>=d30).length,P=[],pl=(c,w)=>c+' '+w+(c===1?'':'s');
+ try{const li=S.map(s=>s.k).lastIndexOf('IN'),lo=S.map(s=>s.k).lastIndexOf('OUT');if(t&&t.Location==='YARD'&&li>=0&&li>lo)P.push('In the yard '+fh((Date.now()-S[li].t)/36e5))}catch(e){}
+ if(n('IN'))P.push(pl(n('IN'),'yard visit')+' in 30 days');
+ P.push(n('RB')?'<b style="color:#C9302C">'+pl(n('RB'),'road breakdown')+' in 30 days</b>':'no road breakdown in 30 days');
+ if(n('RET'))P.push('<b style="color:#C9302C">'+pl(n('RET'),'return')+' by Ops in 30 days</b>');
+ if(n('ACC'))P.push(pl(n('ACC'),'accident')+' in 30 days');
+ let sv=0;S.forEach(s=>{if(s.k==='PM'&&s.t>sv)sv=s.t});(L||[]).forEach(l=>{if(l.Action==='NOTE'&&/^PM on job card/i.test(String(l.Detail||''))){const x=new Date(l.Time).getTime();if(x>sv)sv=x}});
+ if(sv)P.push('last service '+new Date(sv).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',day:'numeric',month:'short'}));
+ return P.join(' · ')}
+function thChain(L,t){try{const S=thSteps(L);if(!S.length)return '';const KEEP=window.innerWidth<=700?5:10,cut=Math.max(0,S.length-KEEP);let h='';
+ S.forEach((s,i)=>{const K=TCK[s.k],hd=i<cut?' tcH':'';
+  if(i){const g=(s.t-S[i-1].t)/36e5;h+='<div class="tcG'+(thGapR(S[i-1],s,g)?' r':'')+hd+'">'+fh(g)+'</div>'}
+  h+='<div class="tcN'+hd+'" style="--k:'+K[2]+'"><div class="tcL"><span aria-hidden="true">'+K[0]+'</span> '+esc(s.tow?'Towed in':K[1])+'</div><div class="tcT">'+esc(ft(s.tm))+'</div>'+(s.by?'<div class="tcBy">'+esc(s.by)+'</div>':'')+(s.x?'<div class="tcX">'+esc(s.x)+'</div>':'')+(s.sec.length?'<div class="tcSc">Sections done: '+esc(s.sec.join(', '))+'</div>':'')+'</div>'});
+ return '<div id="thCh" class="tcW"><div class="tcSm">'+thSum(S,L,t)+'</div>'+(cut?'<button type="button" class="thC tcMo" onclick="this.parentNode.classList.add(\'all\');this.remove()">Show '+cut+' earlier step'+(cut===1?'':'s')+'</button>':'')+'<div class="tcC">'+h+'</div></div>'}catch(e){return ''}}
+(function(){try{const s=document.createElement('style');s.textContent='.tcW{margin:10px 0 4px}.tcSm{font-size:13.5px;line-height:1.5;color:#3A443C;margin-bottom:8px;overflow-wrap:anywhere}.tcMo{margin-bottom:8px}.tcC{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}.tcW:not(.all) .tcH{display:none}'
+ +'.tcN{box-sizing:border-box;flex:0 1 auto;min-width:120px;max-width:200px;padding:8px 10px;border:1.5px solid #E3E8E0;border-top:4px solid var(--k);border-radius:10px;background:#fff;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.tcL{font-weight:800;font-size:13.5px;color:#1B201B}.tcT{font-weight:700;color:#1B201B}.tcBy,.tcX{color:#5E6A62}.tcSc{margin-top:3px;font-size:12px;color:#3A443C}'
+ +'.tcG{align-self:center;font-size:12.5px;font-weight:700;color:#5E6A62;white-space:nowrap}.tcG:after{content:" ›"}.tcG.r{color:#C9302C}'
+ +'@media(max-width:700px){.tcC{flex-direction:column;flex-wrap:nowrap;gap:3px}.tcN{max-width:none;min-width:0;border-top:1.5px solid #E3E8E0;border-left:4px solid var(--k)}.tcG{align-self:flex-start;margin-left:14px}.tcG:after{content:""}.tcG:before{content:"↓ "}}';document.head.appendChild(s)}catch(e){}})();
 function thF(i){try{if(!TH||!TH.L)return;const f=THF[i]||THF[0],L=TH.L.filter(l=>thHit(l,f[1]));const k=document.getElementById('thK');if(k)k.outerHTML=thChips(TH.L,i);const b=document.getElementById('thL');if(b)b.innerHTML=thLog(L);const q=document.getElementById('kmQ');if(q&&q.value)lsGo('kmQ')}catch(e){}}
 (function(){try{const s=document.createElement('style');s.textContent='.thk2{flex-wrap:nowrap;overflow-x:auto;margin:10px 0;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.thC{flex:none;min-height:38px;padding:0 12px;border:1.5px solid #E3E8E0;border-radius:19px;background:#fff;color:#1B201B;font:inherit;font-size:13.5px;white-space:nowrap;cursor:pointer}.thC b{font-weight:800;margin-left:4px}.thC.on{background:#1B201B;border-color:#1B201B;color:#fff}.thC.z{color:#6B776F}'
  +'.thT{width:100%;border-collapse:collapse;table-layout:fixed}.thT .thDy th{position:sticky;top:-6px;z-index:2;background:#EEF1EB;color:#3A443C;text-align:left;font-size:13px;font-weight:800;padding:7px 10px;border:0;border-radius:8px}.thT .thE td{padding:9px 10px;border-bottom:1px solid #E3E8E0;vertical-align:top;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.thT .thTm{width:74px;font-weight:800;white-space:nowrap;border-left:4px solid var(--k)}.thT .thW{width:190px;color:#5E6A62}.thT .thW span{display:block;font-size:12px}'
@@ -875,7 +923,7 @@ async function openTruck(p){tcLoad(p);const t=DA.trucks.find(x=>x.Plate===p)||{P
   $('kmHead').style.setProperty('--c',C[t.State||'WORK']);$('kmT').innerHTML=`<span class="sw" style="background:${C[t.State||'WORK']}"></span>${esc(p)} <span class="flT">${flTag(t)}</span> <span class="muted" style="font-weight:400;font-size:13px">${esc(t.FleetNo||'')}${t.Trailer?' · trailer '+esc(t.Trailer)+bdyT(t):''} · ${esc(t.Model||'')} · now: ${esc(SN[t.State||'WORK']||'')}</span>`;
   $('kmB').innerHTML=thNow(t)+'<div class="muted" style="padding:14px">Loading history…</div>';$('km').classList.remove('hide');document.body.style.overflow='hidden';TH=null;
   try{const L=await call('getTruckHistory',p);TH={p:p,L:L};const cnt=k=>L.filter(l=>new RegExp(k,'i').test(l.Detail)).length;
-    $('kmB').innerHTML=thNow(t)+opsQ(t)+thTabs(L,t)+'<div id="thP_upd">'+thChips(L,0)+'<div id="thL">'+(L.length?thLog(L):'<div class="muted" style="padding:14px">No history yet for this truck</div>')+'</div></div><div id="thP_jc" class="hide"></div><div id="thP_sum" class="hide"><div id="tcS">'+(TCD&&TCD.p===TCP?tcH(TCD):'<div class="muted" style="padding:10px 2px">Loading truck summary…</div>')+'</div></div><div id="thP_drv" class="hide">'+drvB(t)+'<div id="dhB"></div></div>';thJcLoad(p);
+    $('kmB').innerHTML=thNow(t)+opsQ(t)+thTabs(L,t)+'<div id="thP_upd">'+thChain(L,t)+thChips(L,0)+'<div id="thL">'+(L.length?thLog(L):'<div class="muted" style="padding:14px">No history yet for this truck</div>')+'</div></div><div id="thP_jc" class="hide"></div><div id="thP_sum" class="hide"><div id="tcS">'+(TCD&&TCD.p===TCP?tcH(TCD):'<div class="muted" style="padding:10px 2px">Loading truck summary…</div>')+'</div></div><div id="thP_drv" class="hide">'+drvB(t)+'<div id="dhB"></div></div>';thJcLoad(p);
     call('getDrvHist',(S&&S.pin)||'',p).then(H=>{const el=$('dhB');if(!el||!H||!H.length)return;const fd2=x=>x?new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}):'';el.innerHTML=(()=>{const d6=new Set(H.filter(h=>!h.To||Date.parse(h.To)>Date.now()-183*864e5).map(h=>String(h.Driver).trim().toLowerCase())).size;return '<div style="margin:0 0 8px;font-weight:700'+(d6>=3?';color:#B42318':'')+'">'+d6+' driver'+(d6===1?'':'s')+' on this truck in the last 6 months'+(typeof rpShow==="function"&&rpShow()?' <button type="button" class="cab" style="margin-left:6px" onclick="closeK();rpOpen(\'drv\')">All trucks</button>':'')+'</div>'})()+'<details style="margin-bottom:10px"'+(H.length>1?' open':'')+'><summary style="cursor:pointer;font-weight:600">👥 Drivers history ('+H.length+')</summary><table style="margin-top:6px"><tr><th>Driver</th><th>Phone</th><th>From</th><th>To</th></tr>'+H.map(h=>'<tr><td><b>'+esc(h.Driver)+'</b></td><td>'+(h.Phone?'<a href="tel:'+esc(h.Phone)+'">'+esc(h.Phone)+'</a>'+waA(h.Phone):'<span class="muted">–</span>')+'</td><td style="white-space:nowrap">'+(h.Src==='start'?'on record '+fd2(h.From):fd2(h.From))+'</td><td style="white-space:nowrap">'+(h.To?fd2(h.To):'<b style="color:#067327">now</b>')+'</td></tr>').join('')+'</table></details>'}).catch(()=>{});
   }catch(e){$('kmB').innerHTML='<div class="msg er">'+esc(e.message||e)+'</div>'}}
 function drvName(t){const L=(typeof DRP!=='undefined'&&DRP[t.Plate])||[];const a=L.find(d=>d.Status==='ACTIVE')||L[0];return a?a.Name:(t.Driver||'')}
