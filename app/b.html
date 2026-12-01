@@ -1880,7 +1880,7 @@ function stDev(u){/* v431 (Ali 21 Nov 21:02): online on phone and laptop at the 
 /* ===== v333 (Ali 15 Nov 01:42): users log in Settings – who is online now, who logged in today, who never logged in, who has no username yet ===== */
 function setAgo(u){const s=+u.seen||0;if(!s)return -1;const now=+(SETD&&SETD.now)||Date.now();return Math.max(0,Math.round((now-s)/60000))}
 function setUsd(u){const now=+(SETD&&SETD.now)||Date.now(),s=+u.used||0;return s?Math.max(0,Math.round((now-s)/60000)):-1}
-function setLs(u){try{let d=null;if(+u.used)d=new Date(+u.used);else if(u.last){const m=/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(String(u.last));if(m)d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-1,+m[5]))}if(!d||isNaN(d))return u.last?String(u.last):'';return d.toLocaleString('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return String(u.last||'')}}
+function setLs(u){try{let d=null,dl=null;if(u.last){const m=/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(String(u.last));if(m)dl=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-1,+m[5]))}if(+u.used)d=new Date(+u.used);if(dl&&!isNaN(dl)&&(!d||dl>d))d=dl;if(!d||isNaN(d))return u.last?String(u.last):'';return d.toLocaleString('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return String(u.last||'')}}
 function setOnl(u){const a=setAgo(u),s=setUsd(u);return a>=0&&a<=5&&(s<0?!('used' in u):s<=15)}
 function setTod(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'})}catch(e){return new Date().toISOString().slice(0,10)}}
 function setStOk(u,k){if(k==='on')return setOnl(u);if(k==='today')return String(u.last||'').indexOf(setTod())===0||setOnl(u)||(+u.used>0&&new Date(+u.used).toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'})===setTod());if(k==='never')return !u.last&&!(+u.seen)&&!(+u.used)&&u.active==='Y'&&!/^control room$/i.test(u.name||'');if(k==='nousr')return !u.username&&u.active==='Y';return true}
@@ -2198,7 +2198,7 @@ function relChip(){try{let c=document.getElementById('relC');const on=REL&&REL.m
 function relSec(){const B=(l,oc,c)=>'<button type="button" class="setM on" style="--c:'+c+'" onclick="'+oc+'">'+l+'</button>';let h='<div class="setS" id="relS"><h3>Versions <span class="muted">this phone has build '+(window.HSTB||APPV)+'</span></h3>';
  if(!REL||!REL.pub)return h+'<div class="muted setHint">Version control works when the app is opened from hst-yard.github.io.</div></div>';
  const p=REL.pub,o=p==='A'?'B':'A',pv=(REL[p]&&REL[p].ver)||0,ov=(REL[o]&&REL[o].ver)||0;
- h+='<div style="font-size:14.5px;margin-bottom:8px">Everyone has: <b>build '+(window.HSTB||APPV)+'</b></div>';
+ h+='<div style="font-size:14.5px;margin-bottom:8px">Everyone has: <b>build '+(pv||window.HSTB||APPV)+'</b></div>';
  if(ov>pv){h+='<div style="font-size:14.5px;margin-bottom:8px">New version <b>v'+ov+'</b> is ready – only you can see it.</div><div class="setMs">'+(REL.mine===p?B('Open v'+ov+' on this phone',"relPre(1)",'#2F6FB0'):B('Back to '+relV(p)+' on this phone',"relPre(0)",'#5E6A62'))+B('Make v'+ov+' public for everyone',"relPub('"+o+"',"+ov+")",'#2E9B57')+'</div><div class="muted setHint">Make public: every phone moves to v'+ov+' by itself within about 5 minutes.</div>'}
  else if(ov>0&&ov<pv){h+='<div class="setMs">'+B('Go back – give everyone v'+ov+' again',"relPub('"+o+"',"+ov+")",'#C9302C')+'</div><div class="muted setHint">Use only if v'+pv+' has a problem.</div>'}
  else h+='<div class="muted setHint">No new version waiting.</div>';
@@ -3322,7 +3322,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=573;
+window.HSTB=574;
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
 function qd572s(L){try{if(!L||!L.length)return;const d=JSON.parse(localStorage.getItem('hstqd')||'[]')||[];L.forEach(function(x){const h=qh572(JSON.stringify(x));if(d.indexOf(h)<0)d.push(h)});localStorage.setItem('hstqd',JSON.stringify(d.slice(-300)))}catch(e){}}
