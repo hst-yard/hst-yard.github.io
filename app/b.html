@@ -3322,7 +3322,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=578;
+window.HSTB=579;
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
 function qd572s(L){try{if(!L||!L.length)return;const d=JSON.parse(localStorage.getItem('hstqd')||'[]')||[];L.forEach(function(x){const h=qh572(JSON.stringify(x));if(d.indexOf(h)<0)d.push(h)});localStorage.setItem('hstqd',JSON.stringify(d.slice(-300)))}catch(e){}}
@@ -3366,6 +3366,18 @@ window.netSet=netSet=function(v){if(v){f=0;if(tm){clearTimeout(tm);tm=0}return o
 /* v578 (Ali 2 Dec 00:39): an open window (a list, Settings, a card) no longer holds the update for ever – it holds it only while somebody touched the screen in the last 2 minutes. Text typed and not saved still holds it. */
 (function ab578(){try{if(typeof avBusy!=='function'){if(!window.__ab578t){window.__ab578t=1;setTimeout(ab578,0);window.addEventListener('DOMContentLoaded',ab578)}return}if(window.__ab578)return;window.__ab578=1;const o=avBusy;
 window.avBusy=avBusy=function(){if(!o())return 0;try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.id!=='pin'&&String(a.value||'').trim()&&!/search|srch|find/i.test(a.id+' '+(a.placeholder||'')))return 1;if(typeof U2!=='undefined'&&U2&&U2.on&&U2.view==='form')return 1;if([...document.querySelectorAll('#upd textarea,#upd input[type=text],#ctext,.mdl textarea,.mdl input[type=text],#km textarea,#km input[type=text]')].some(e=>e.id!=='pin'&&String(e.value||'').trim()&&e.offsetParent))return 1}catch(e){}return (typeof AV_LI!=='undefined'&&Date.now()-AV_LI<120000)?1:0}}catch(e){}})();
+/* v579 speed (Ali 2 Dec 02:12): opening the app sent about 27 separate requests to the server; each one costs 2–6 s and they queue behind each other when many people open the app. Small read requests that leave at the same moment now go together in one request (up to 8). Heavy ones (board, history, saving) still go alone. If the server does not know the grouped request, each one is sent alone as before. */
+(function(){try{if(window.__mb579||!window.HST_RPC||!window.fetch)return;window.__mb579=1;const F=window.fetch.bind(window);
+const OK={getChatSeen:1,getOwners:1,getDrivers:1,perfData:1,cmpOpen:1,chatSeen:1,siteMode:1,wxNowSrv:1,settleList:1,actSeen:1,relInfo:1,getSwaps:1,devSeen:1,getDayNews:1,karimLevel:1,attData:1,secStat:1,profNeedMe:1,jcStat:1,getChases:1,getWod:1,getRoadNews:1,getLiveIf:1,chatNames:1,getDrvPub:1};
+let Q=[],T=0;
+const one=x=>F(x.u,x.o).then(x.ok,x.er);
+const res=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
+function flush(){T=0;const q=Q;Q=[];if(!q.length)return;if(q.length===1){one(q[0]);return}
+F(q[0].u,{method:'POST',body:JSON.stringify({rpc:'multi579',a:[q.map(x=>[x.fn,x.a])]}),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow',credentials:'omit',cache:'no-store'})
+.then(r=>{if(!r.ok)throw new Error('Server HTTP '+r.status);return r.json()})
+.then(o=>{const R=o&&o.v;if(o&&o.e!=null||!Array.isArray(R)||R.length!==q.length)throw new Error('nobatch');q.forEach((x,i)=>x.ok(res(R[i]||{v:null})))})
+.catch(e=>{if(e instanceof TypeError){q.forEach(x=>x.er(e));return}q.forEach(one)})}
+window.fetch=function(u,o){try{if(u===window.HST_RPC&&o&&typeof o.body==='string'&&o.body.indexOf('"rpc":"')>-1){const b=JSON.parse(o.body);if(b&&OK[b.rpc]&&Array.isArray(b.a)){return new Promise((ok,er)=>{Q.push({u:u,o:o,fn:b.rpc,a:b.a,ok:ok,er:er});if(Q.length>=8){clearTimeout(T);flush()}else if(!T)T=setTimeout(flush,40)})}}}catch(e){}return F.apply(window,arguments)}}catch(e){}})();
 function ntTx(k){const g={};if(k==='nt')ntList().forEach(t=>{const f=tTyp(t)||'Other';(g[f]=g[f]||[]).push(t.Plate+' ('+(SN[t.State||'WORK']||'')+')')});else tnList().forEach(x=>{const f=x.body||'Body type not set';(g[f]=g[f]||[]).push(x.no)});return Object.keys(g).sort().map(f=>f+' – '+g[f].length+': '+g[f].join(', ')).join('\n')}
 function ntShare(k){const n=k==='nt'?ntList().length:tnList().length,tx='HST – '+(k==='nt'?'Tractors with no trailer':'Trailers with no tractor')+' – '+n+' · '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'\n\n'+ntTx(k);window.open('https:\/\/wa.me/?text='+encodeURIComponent(tx),'_blank')}
 function ntOpen(k){try{QK=k;const nt=k==='nt',c=nt?'#3F6C8F':'#7A5B2E',LC={YARD:'In the yard',ROAD:'On the road',OUT:'Out working'},cnt=(L,f)=>{const g={};L.forEach(x=>{const v=f(x);g[v]=(g[v]||0)+1});return Object.keys(g).sort().map(v=>'<b>'+g[v]+'</b> '+esc(v)).join(' · ')};let L,sm,tb;
