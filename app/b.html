@@ -3334,7 +3334,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=594;
+window.HSTB=595;
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
 function qd572s(L){try{if(!L||!L.length)return;const d=JSON.parse(localStorage.getItem('hstqd')||'[]')||[];L.forEach(function(x){const h=qh572(JSON.stringify(x));if(d.indexOf(h)<0)d.push(h)});localStorage.setItem('hstqd',JSON.stringify(d.slice(-300)))}catch(e){}}
@@ -4919,7 +4919,7 @@ try{whoTx0=(function(o){return function(t){try{if(t&&(t.State==='RB'||t.State===
 <script>
 /* ===== hotfix 83 (Ali 23 Nov): accident plan counts from yard arrival (minor 6–8 days, major 12–15), nothing counted while on the road · Chase on every truck with a case ===== */
 function accA(t){let a=t&&t.Since?new Date(t.Since).getTime():Date.now();try{if(/^IN/i.test(String(t.LastGate||''))&&t.LastGateAt){const g=new Date(t.LastGateAt).getTime();if(g>a)a=g}}catch(e){}return new Date(a)}
-tgE=function(t){let d=tgD(t);if(t&&t.State==='ACC'){if(t.Location!=='YARD')return null;const S=t.Since?new Date(t.Since).getTime():0;if(d&&S){const df=(d.getTime()-S)/864e5;if(Math.abs(df-5)<0.01||Math.abs(df-10)<0.01)d=null}if(!d)d=new Date(accA(t).getTime()+(t.AccType==='MAJOR'?15:8)*864e5)}return d};
+tgE=function(t){if(LS594(t))return null;let d=tgD(t);if(t&&t.State==='ACC'){if(t.Location!=='YARD')return null;const S=t.Since?new Date(t.Since).getTime():0;if(d&&S){const df=(d.getTime()-S)/864e5;if(Math.abs(df-5)<0.01||Math.abs(df-10)<0.01)d=null}if(!d)d=new Date(accA(t).getTime()+(t.AccType==='MAJOR'?15:8)*864e5)}return d};
 cChK=function(t){if(!t)return '';if(t.State==='RB')return 'road';if(t.State==='READY')return t.OpsAck?'':'ready';if(t.State==='ACC'&&t.Location!=='YARD')return 'acc';if(['UR','MAJ','PM','ACC'].includes(t.State)&&t.Location==='YARD'){const e=tgE(t);if(e&&Date.now()>e)return 'late';if(!hasJC(t))return 'nj';return 'yard'}return ''};
 chKind=function(t){try{if(!t)return '';if(t.State==='RB')return 'road';if(t.State==='READY'&&t.Location==='YARD'&&!t.OpsAck)return 'ready';if(t.State==='ACC'&&t.Location!=='YARD')return 'acc';if(ydDn(t)&&!hasJC(t)&&workH(arrT(t))>=(typeof JCH!=='undefined'?JCH:1))return 'nj';if(ydDn(t)&&isLate(t))return 'late';if(ydDn(t))return 'yard';return ''}catch(e){return ''}};
 </script>
