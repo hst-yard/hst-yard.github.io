@@ -3348,7 +3348,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=603;
+window.HSTB=604;
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
@@ -4993,6 +4993,18 @@ addEventListener('orientationchange',()=>setTimeout(chGo,300));
 setInterval(()=>{try{inC();const s=document.getElementById('chat');if(s&&!s.classList.contains('hide'))chFit(0)}catch(e){}},1200);
 setTimeout(chTop,800);
 })();
+</script>
+<script>/* v604 (Ali 12 Dec 2026): chat opens still – one size rule (two old rules fought: 545 px / 483 px), its buttons drawn with the messages (not 1–3 s later), and it stays on the newest message while you are at the bottom */
+(function(){try{
+ window.waFit=function(f){try{if(typeof chFit==='function')chFit(f?1:0)}catch(e){}};
+ try{if(!CSA){const v=localStorage.getItem('hstCSA');if(v){const o=JSON.parse(v);if(o&&o.m){CSA=o.m;CSH=o.h||{}}}}}catch(e){}
+ const d0=rbDraw;rbDraw=function(){const r=d0.apply(this,arguments);try{if(CSA&&Date.now()-(window.__csaT||0)>6e4){window.__csaT=Date.now();localStorage.setItem('hstCSA',JSON.stringify({m:CSA,h:CSH}))}}catch(e){}return r};
+ const r0=rChat;rChat=function(){const r=r0.apply(this,arguments);try{if(typeof cActFix==='function')cActFix()}catch(e){}try{if(typeof waDay539==='function')waDay539()}catch(e){}return r};
+ let atB=true;const box=()=>document.getElementById('cmsgs');
+ document.addEventListener('scroll',function(e){const m=box();if(m&&e.target===m)atB=m.scrollHeight-m.scrollTop-m.clientHeight<60},true);
+ const mo=new MutationObserver(function(){const m=box();if(m&&atB&&m.clientHeight&&m.scrollHeight-m.scrollTop-m.clientHeight>2)m.scrollTop=m.scrollHeight});
+ const m=box();if(m)mo.observe(m,{childList:true,subtree:true,characterData:true});
+}catch(e){}})();
 </script>
 <script>/* hf88: the same save sent twice while the first is still running (double tap) waits for the first one – no double line */(function(){if(window.__hf88)return;window.__hf88=1;const o=window.call0;if(typeof o!=='function')return;const F=new Map();window.call0=function(fn,...a){let k='';try{k=fn+'|'+JSON.stringify(a)}catch(e){return o.call(this,fn,...a)}if(F.has(k))return F.get(k);const p=Promise.resolve().then(()=>o.call(this,fn,...a));F.set(k,p);p.then(()=>setTimeout(()=>F.delete(k),1200),()=>F.delete(k));return p}})();</script>
 <script>/* hf88: owner hides a wrong / double line from Latest activity (Log sheet kept) */function OWN88(){try{return !!(S&&S.role==='ADMIN'&&/^Ali Salem/i.test(S.name||''))}catch(e){return false}}
