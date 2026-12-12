@@ -5,6 +5,7 @@
 (function(){try{if(localStorage.getItem('hstDA')){var de=document.documentElement;de.classList.add('bt605');var s=document.createElement('style');s.id='bt605css';s.textContent='html.bt605 body{visibility:hidden}html.bt605::after{content:"Loading…";position:fixed;left:0;right:0;top:45%;text-align:center;font:600 14px system-ui,sans-serif;color:#6B7280}';document.head.appendChild(s);setTimeout(function(){de.classList.remove('bt605')},4000)}}catch(e){}})();
 </script>
 <style>/* 605: History tile labels wrap instead of being cut */#hist .k .l{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.2}</style>
+<style>/* 607 (Ali 12 Dec "shela men el telephone"): urgent news / news line hidden on phones (Fold too) – stays on the computer browser */@media (max-width:760px),(pointer:coarse) and (max-width:1100px){#dash #motv{display:none!important}}</style>
 <script>/* 585 (Ali 8 Dec 00:16 "app heavy"): about 95 small timers kept checking the page every 0.4–2 s. Short timers now wait at least 1.5 s, pause while the app is in the background and while the finger is scrolling. */
 (function(){try{var SI=window.setInterval,lu=0;var mk=function(){lu=Date.now()};['scroll','touchmove','wheel'].forEach(function(e){window.addEventListener(e,mk,{passive:true,capture:true})});
 window.setInterval=function(f,ms){var m=+ms||0;if(typeof f!=='function'||m<250||m>=5000)return SI.apply(window,arguments);var a=[].slice.call(arguments,2);return SI.call(window,function(){if(document.hidden)return;if(Date.now()-lu<500)return;f.apply(this,a)},Math.max(m,1500))}}catch(e){}})();</script>
@@ -3352,7 +3353,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=606;
+window.HSTB=607;
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
@@ -5208,6 +5209,12 @@ function one(id){var e=document.getElementById(id);if(!e||e.__k605)return;e.__k6
 function keep(){one('motv');var f=document.getElementById('ftiles');if(f&&f.style.minHeight)f.style.minHeight=''}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 setTimeout(keep,3000);setTimeout(keep,8000);
+/* 607: HST/JV owner line on the fleet tiles – the saved list is used on open and until the fresh one arrives (no "HST 0 · JV 0", no jump) */
+var T0=Date.now(),OWL='';function h32(x){x=String(x||'');var h=0;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return String(h)}
+function owC(){try{var c=JSON.parse(localStorage.getItem('hstOW607')||'null');return c&&c.m&&c.k===h32(localStorage.getItem('hstpin')||'')?c.m:null}catch(e){return null}}
+try{var c0=owC();OWN=c0?Object.assign({},c0):{}}catch(e){}
+try{var aF=applyF;applyF=function(){try{if(Date.now()-T0<40000&&typeof S!=='undefined'&&S&&S.pin&&!Object.keys(OWN).length){var c=owC();if(c)OWN=Object.assign({},c)}}catch(e){}return aF.apply(this,arguments)}}catch(e){}
+setInterval(function(){try{if(typeof S==='undefined'||!S||!S.pin)return;var m={},n=0;for(var p in OWN){if((OWN[p]==='HST'||OWN[p]==='JV')&&/^[A-Z0-9]{5,}$/.test(p)){m[p]=OWN[p];n++}}if(n<10)return;var js=JSON.stringify({k:h32(S.pin),m:m});if(js!==OWL){OWL=js;localStorage.setItem('hstOW607',js)}}catch(e){}},5000);
 setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.pin){if(MF){if(!FLOCK&&FLT===MF&&typeof setF==='function')setF('ALL','');MF=''}localStorage.setItem('hstFL605',FLOCK?FLOCK+'|'+(SF||''):'')}}catch(e){}},2000);
 })();
 </script>
