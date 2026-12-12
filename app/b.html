@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><script>window.HST_RPC='https://script.google.com/macros/s/AKfycbwiMkbU87UEbzUEnbzEE-lSK6ePbnQzxxJXJ5Qh4xmS1ubhAdWlrgjh_evfPuvzQHm-/exec';</script>
+<script>/* 605 (Ali 12 Dec "rajfe lama efta7"): the screen is shown once it is put together – no jumping while it builds */
+(function(){try{if(localStorage.getItem('hstDA')){var de=document.documentElement;de.classList.add('bt605');var s=document.createElement('style');s.id='bt605css';s.textContent='html.bt605 body{visibility:hidden}html.bt605::after{content:"Loading…";position:fixed;left:0;right:0;top:45%;text-align:center;font:600 14px system-ui,sans-serif;color:#6B7280}';document.head.appendChild(s);setTimeout(function(){de.classList.remove('bt605')},4000)}}catch(e){}})();
+</script>
+<style>/* 605: History tile labels wrap instead of being cut */#hist .k .l{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.2}</style>
 <script>/* 585 (Ali 8 Dec 00:16 "app heavy"): about 95 small timers kept checking the page every 0.4–2 s. Short timers now wait at least 1.5 s, pause while the app is in the background and while the finger is scrolling. */
 (function(){try{var SI=window.setInterval,lu=0;var mk=function(){lu=Date.now()};['scroll','touchmove','wheel'].forEach(function(e){window.addEventListener(e,mk,{passive:true,capture:true})});
 window.setInterval=function(f,ms){var m=+ms||0;if(typeof f!=='function'||m<250||m>=5000)return SI.apply(window,arguments);var a=[].slice.call(arguments,2);return SI.call(window,function(){if(document.hidden)return;if(Date.now()-lu<500)return;f.apply(this,a)},Math.max(m,1500))}}catch(e){}})();</script>
@@ -3348,7 +3352,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=604;
+window.HSTB=605;
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
 function qh572(k){let h=0;k=String(k);for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return k.length+'_'+h}
 function qd572(k){try{return (JSON.parse(localStorage.getItem('hstqd')||'[]')||[]).indexOf(qh572(k))>-1}catch(e){return false}}
@@ -5184,6 +5188,28 @@ function bdVidQ(inp){try{const F=[].slice.call((inp&&inp.files)||[]);try{inp.val
  if(p){V.slice(0,2).reduce(function(pr,f){return pr.then(function(){return bdVidUp(p,f)}).catch(function(){})},new Promise(function(r){setTimeout(r,1200)}))}
  else{V.forEach(function(f){if(BDVQ.length<2)BDVQ.push(f);else toast('<b>Max 2 videos per report</b>','#C9302C')});bdVdDraw()}
  if(R.length)return ob.call(this,{files:R,value:''})}}catch(e){}})();
+</script>
+<script>/* 605 (Ali 12 Dec): steady screen. 1) On open, the saved copy is drawn in full at once (board, fleet tiles, top bar, the user's locked fleet) and the screen shows when it is ready. 2) The news line and fleet tiles keep their tallest height, so the page under them never jumps when the news changes. */
+(function(){
+var de=document.documentElement,MF='';
+function show(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){de.classList.remove('bt605')},60)})})}
+function boot(){try{var fl=(localStorage.getItem('hstFL605')||'').split('|');if(fl[0]==='SINO'||fl[0]==='MACK'){FLT=fl[0];SF=fl[1]||'';MF=fl[0]}}catch(e){}try{if(typeof DA!=='undefined'&&DA&&DA.trucks&&!document.querySelector('#board .card'))applyF()}catch(e){}['gtBtn','stkInit','qbInit','qbx','bdUp','dMore'].forEach(function(n){try{if(typeof window[n]==='function')window[n]()}catch(e){}});show();keep()}
+var K='hstKH605',HS={};try{HS=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){HS={}}
+function bk(){return Math.round(window.innerWidth/40)}
+function padB(e){var c=getComputedStyle(e);return c.boxSizing==='border-box'?0:(parseFloat(c.paddingTop)||0)+(parseFloat(c.paddingBottom)||0)+(parseFloat(c.borderTopWidth)||0)+(parseFloat(c.borderBottomWidth)||0)}
+var CAP={motv:140,ftiles:220},SV=0;
+function save(){if(SV)return;SV=setTimeout(function(){SV=0;try{localStorage.setItem(K,JSON.stringify(HS))}catch(e){}},3000)}
+function one(id){var e=document.getElementById(id);if(!e||e.__k605)return;e.__k605=1;var w0=bk();
+ function apply(){var h=HS[id+'_'+bk()]||0;e.style.minHeight=h&&e.textContent.trim()?Math.max(0,h-padB(e))+'px':''}
+ apply();
+ setInterval(function(){if(e.offsetParent===null||!e.textContent.trim())return;var k=id+'_'+bk();if(!e.style.minHeight&&HS[k])apply();var h=Math.ceil(e.getBoundingClientRect().height);if(h>CAP[id])return;if(h>(HS[k]||0)+1){HS[k]=h;e.style.minHeight=Math.max(0,h-padB(e))+'px';save()}},700);
+ window.addEventListener('resize',function(){if(bk()!==w0){w0=bk();apply()}});
+}
+function keep(){one('motv');one('ftiles')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+setTimeout(keep,3000);setTimeout(keep,8000);
+setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.pin){if(MF){if(!FLOCK&&FLT===MF&&typeof setF==='function')setF('ALL','');MF=''}localStorage.setItem('hstFL605',FLOCK?FLOCK+'|'+(SF||''):'')}}catch(e){}},2000);
+})();
 </script>
 </body>
 </html>
