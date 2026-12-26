@@ -3354,7 +3354,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=615;
+window.HSTB=616;
 try{const s612=document.createElement('style');s612.textContent='.p:has(>.rlB){flex-wrap:wrap;row-gap:4px}.p:has(>.rlB)>.rlB{margin-left:auto}';document.head.appendChild(s612)}catch(e){}   /* 612 (19 Dec 2026): the "+2.5 h late report" tag pushed the board 15 px wider than the laptop screen – it now goes under the truck line */
 try{document.querySelectorAll('.lgFt').forEach(function(e){e.innerHTML=e.innerHTML.replace(/build \d+/,'build '+window.HSTB)})}catch(e){}   /* 612 (19 Dec 2026): the login page showed an old build number (it is drawn before this line) */
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
@@ -5244,21 +5244,37 @@ setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.pin){if(MF){if(!FLOCK
 #xmT small{display:block;margin-top:8px;font:400 clamp(14px,3.9vw,17px)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#E4F0E6;text-wrap:balance}
 #xmT>*{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.8,.3,1)}
 #xmO.t #xmT>*{opacity:1;transform:none}#xmO.t #xmT b{transition-delay:.12s}#xmO.t #xmT small{transition-delay:.4s}
+#anvO.xn{display:block;padding:0;background:#050B12;background:linear-gradient(#04080F 0,#08131C 46%,#0F2A24 78%,#081512 100%);color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#anvO.xn:before{display:none}
+#anvO.xn.out{opacity:0;transition:opacity .9s ease-in;pointer-events:none;animation:none}
+#nyC{font-variant-numeric:normal;font-feature-settings:normal;position:absolute;top:0;left:0;width:100%;height:100%}
+#nyT{position:absolute;left:0;right:0;top:var(--ty,50%);padding:0 18px;text-align:center;box-sizing:border-box}
+#nyT img{display:block;height:var(--lh,54px);width:auto;margin:0 auto 8px}
+#nyT b{display:block;font:700 var(--fb,54px)/1 "HST Cond","Arial Narrow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.4px}
+#nyT span{display:block;margin-top:8px;font:700 var(--fs,22px)/1.15 "HST Cond","Arial Narrow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#FFD98A}
+#nyT small{display:block;margin:7px auto 0;max-width:34em;font:400 clamp(13px,3.8vw,17px)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#E1EAE6;text-wrap:balance}
+#nyT>*{opacity:0;transform:translateY(14px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.8,.3,1)}
+#anvO.t #nyT>*{opacity:1;transform:none}#anvO.t #nyT b{transition-delay:.15s}#anvO.t #nyT span{transition-delay:.5s}#anvO.t #nyT small{transition-delay:.8s}
+#anvO.sh #nyT img{display:none}#anvO.sh #nyT small{font-size:13px;margin-top:4px;max-width:none}#anvO.sh #nyT span{margin-top:3px}
 @keyframes xmI{from{opacity:0}}
 @media print{#xmF,#xmO{display:none!important}}
 @media(prefers-reduced-motion:reduce){#xmF{display:none}#xmO,#xmT>*{animation:none;transition:none}}
 </style>
 <script>
-/* 614, 615 (Ali 26 Dec): Christmas opening (15 s, Christmas only) once per user on each device, then light falling stars and ornaments in the whole app until the New Year; at 00:00 on 1 January (Lagos) the open pages change to Happy New Year. Stops by itself after 1 January 2027. */
+/* 614, 615 (Ali 26 Dec): Christmas opening (15 s, Christmas only) once per user on each device, then light falling stars and ornaments in the whole app until 30 December, New Year ribbons and small fireworks from 31 December; at 00:00 on 1 January (Lagos) the open pages change to Happy New Year. Stops by itself after 1 January 2027. */
 (function(){
-var T0=Date.UTC(2026,11,24)-36e5,NY=Date.UTC(2027,0,1)-36e5,END=NY+864e5,G='#E9A92B',mode='',XR=0,XT=[],XP=0,nyR=0;
-function due(ms){ms=ms||Date.now();return ms>=T0&&ms<NY?'x':ms>=NY&&ms<END?'n':''}
+var T0=Date.UTC(2026,11,24)-36e5,NE=Date.UTC(2026,11,31)-36e5,NY=Date.UTC(2027,0,1)-36e5,END=NY+864e5,G='#E9A92B',mode='',XR=0,XT=[],XP=0,nyR=0;
+function due(ms){ms=ms||Date.now();return ms>=T0&&ms<NE?'x':ms>=NE&&ms<NY?'e':ms>=NY&&ms<END?'n':''}
 var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F0B63A" d="M12 1l3.2 7.3 7.9.8-5.9 5.3 1.7 7.8L12 18.1l-6.9 4.1 1.7-7.8L.9 9.1l7.9-.8z"/><path fill="#C9871A" d="M12 1v17.1l-6.9 4.1 1.7-7.8L12 12 .9 9.1l7.9-.8zM12 12l11.1-2.9-5.9 5.3z" opacity=".55"/></svg>',
  GL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E9A92B" d="M12 0c.9 7.6 3.4 11.1 12 12-8.6.9-11.1 4.4-12 12-.9-7.6-3.4-11.1-12-12 8.6-.9 11.1-4.4 12-12z"/></svg>';
 function ball(c,d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#C9871A" stroke-width="1.3" d="M12 4.200a1.7 1.7 0 1 1 .1 0"/><rect x="9.7" y="3.6" width="4.6" height="3" rx=".8" fill="#E9A92B"/><circle cx="12" cy="14.6" r="8.6" fill="'+c+'"/><path fill="'+d+'" d="M20.6 14.600a8.6 8.6 0 0 1-15.4 5.300c6 1.7 12.3-1.3 14-8.7.9 1 1.4 2.2 1.4 3.400z"/><ellipse cx="8.9" cy="11.2" rx="2.2" ry="1.5" fill="#fff" opacity=".65" transform="rotate(-35 8.9 11.2)"/></svg>'}
 var XM=[[STAR,''],[ball('#C9302C','#9B2A22'),'b'],[GL,''],[STAR,''],[ball('#0B8A35','#067327'),'b'],[GL,'']];
 function bar(c){return '<u style="background:'+c+'"></u>'}
-var NW=[[bar('#E9A92B'),''],[STAR,''],[bar('#067327'),''],[GL,''],[bar('#C9302C'),''],[bar('#2E9B57'),'']];
+var CURL=function(a,b){return '<svg viewBox="0 0 24 48" style="height:200%" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="'+a+'" d="M5 3c10 1 16 5 14 9"/><path stroke="'+b+'" d="M19 12c-2 4-14 3-14 8"/><path stroke="'+a+'" d="M5 20c0 5 14 4 14 9"/><path stroke="'+b+'" d="M19 29c0 5-14 4-14 9"/><path stroke="'+a+'" d="M5 38c0 4 6 5 11 6"/></g></svg>'},
+ BLOOM=function(a,b){var h='',k;for(k=0;k<12;k++)h+='<path stroke="'+(k%2?b:a)+'" stroke-width="'+(k%2?1.3:1.7)+'" d="M12 '+(k%2?8:7)+'V'+(k%2?3.6:1.4)+'" transform="rotate('+k*30+' 12 12)"/>';return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round">'+h+'</g><circle cx="12" cy="12" r="1.7" fill="'+a+'"/></svg>'},
+ YR='<svg viewBox="0 0 44 24" style="width:183%" aria-hidden="true"><path fill="#E9A92B" d="M7 2h36l-6 20H1z"/><path fill="#C9871A" d="M1.9 19h36L37 22H1z"/><text x="22" y="17.6" text-anchor="middle" font-family="HST Cond,Arial Narrow,sans-serif" font-weight="700" font-size="16" fill="#1B201B">2027</text></svg>';
+/* from 31 December: ribbons, small fireworks and the new year in gold instead of the Christmas ornaments */
+var NW=[[CURL('#E9A92B','#B97A12'),'b'],[BLOOM('#C9302C','#E9A92B'),''],[YR,'b'],[CURL('#0B8A35','#065A1F'),'b'],[BLOOM('#E08F12','#067327'),''],[bar('#E9A92B'),''],[GL,''],[CURL('#C9302C','#8E211E'),'b'],[bar('#2E9B57'),'']];
 /* the falling layer: only transforms, so the phone moves it without redrawing the page */
 function fall(m){var o=document.getElementById('xmF');if(o)o.remove();mode=m;if(!m)return;
  var w=window.innerWidth,n=w>=1100?24:w>=700?18:11,K=m==='x'?XM:NW,h='';
@@ -5303,11 +5319,85 @@ function play(){close(2);XP=1;var rm=!!(window.matchMedia&&matchMedia('(prefers-
  XT.push(setTimeout(function(){o.classList.add('t')},4200));XT.push(setTimeout(function(){close()},LET*1000+700));
  function tick(n){if(!o.parentNode)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();draw((n-t0)/1000);XR=requestAnimationFrame(tick)}
  XR=requestAnimationFrame(tick)}
+/* 616 (Ali 26 Dec): the New Year opening, 30 s. Night over the Lagos bridge: the lights of the trucks rise and write the old year, it closes into one spark, bursts, and the lights write the new year; fireworks until the end. Used for every New Year (nyDue), the anniversary keeps its own screen. */
+function nyPlay(){anvX();close(2);var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),now=Date.now(),Y=Number(anvYr(now))+(nyDue(now)?0:1);
+ var o=document.createElement('div');o.id='anvO';o.className='xn';o.setAttribute('role','dialog');o.setAttribute('aria-label','Happy New Year '+Y);
+ o.innerHTML='<canvas id="nyC" aria-hidden="true"></canvas><div id="nyT"><img alt="HST"><b>Happy New Year</b><span>Our '+nyOrd(Y-1968)+' year on the road</span><small>Safe roads and a strong year ahead for every driver, mechanic and colleague of the HST family.</small></div>';
+ var im=o.querySelector('img');im.onerror=function(){im.style.display='none'};im.src='https:'+'\/\/hst-yard.github.io/logo-full-white.png';
+ if(!document.getElementById('anvF')){var st=document.createElement('style');st.id='anvF';st.textContent='@font-face{font-family:"HST Cond";font-weight:700;font-display:swap;src:url(https:'+'\/\/hst-yard.github.io/f/bc700.woff2) format("woff2")}';document.head.appendChild(st)}
+ document.body.appendChild(o);ANV.on=1;
+ function bye(){if(o.parentNode&&!o.classList.contains('out')){o.classList.add('out');clearTimeout(ANV.tm);ANV.tm=setTimeout(function(){if(o.parentNode)anvX()},900)}}
+ o.addEventListener('click',bye);
+ var c=o.querySelector('canvas'),x=c.getContext('2d'),W=0,H=0,r=1,cx=0,cy=0,fs=0,D=0,wd=0,tl=0,bg=null,A=[],B=[],P=[],SH=[],N=0,i,j;
+ var SP={g:dot('#FFC24A'),w:dot('#FFF1CF'),e:dot('#35C566'),r:dot('#FF5A4E')},CL={g:'#FFC85A',w:'#FFF4DC',e:'#4BE07E',r:'#FF6B5E'};
+ function sm(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
+ function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+ var FN='';
+ function pts(s){var v=document.createElement('canvas'),g=v.getContext('2d'),q=[],k,a,b;v.width=Math.ceil(W);v.height=Math.ceil(fs*1.1);g.font='700 '+fs+'px '+FN;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(s,W/2,v.height/2);
+  var d=g.getImageData(0,0,v.width,v.height).data,ar=0;for(k=3;k<d.length;k+=4)if(d[k]>128)ar++;var gp=Math.max(2,Math.sqrt(ar/N));
+  for(b=gp/2;b<v.height;b+=gp)for(a=gp/2;a<v.width;a+=gp)if(d[((b|0)*v.width+(a|0))*4+3]>128)q.push([a,b-v.height/2+cy]);
+  for(k=q.length-1;k>0;k--){a=(rnd(k+7)*(k+1))|0;b=q[k];q[k]=q[a];q[a]=b}return q}
+ function size(){FN='"Arial Narrow",system-ui,sans-serif';try{if(document.fonts.check('700 40px "HST Cond"'))FN='"HST Cond",'+FN}catch(e){}r=Math.min(2,window.devicePixelRatio||1);W=o.clientWidth;H=o.clientHeight;c.width=Math.round(W*r);c.height=Math.round(H*r);x.setTransform(r,0,0,r,0,0);wd=W>H*1.15;cx=W/2;
+  fs=wd?Math.min(H*.36,W*.3):Math.min(W*.52,H*.3);cy=H*(wd?.25:.27);D=H*.9;tl=Math.max(50,Math.min(120,W*.13,H*.17));o.classList.toggle('sh',H<430);
+  var q=function(k,v){o.style.setProperty(k,v+'px')};q('--ty',Math.round(cy+fs*.5+(wd?H*.02:H*.045)));q('--lh',Math.round(wd?Math.min(64,H*.09):Math.min(78,H*.085)));q('--fb',Math.round(wd?Math.min(76,H*.105):Math.min(66,W*.132)));q('--fs',Math.round(wd?Math.min(28,H*.046):Math.min(27,W*.062)));
+  N=wd||W>700?760:460;A=pts(String(Y-1));B=pts(String(Y));P=[];var n=Math.max(A.length,B.length);
+  for(i=0;i<n;i++)P.push({a:A[i%A.length],b:B[i%B.length],h:rnd(i)*6.283,d:rnd(i+.3),e:rnd(i+.7),x:rnd(i+.5)*W,s:1.5+rnd(i+.1)*1.3,k:rnd(i+.9)<.16?'w':'g'});
+  scene()}
+ /* the still part of the picture is drawn once */
+ function scene(){bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var g=bg.getContext('2d'),k,a,b;g.setTransform(r,0,0,r,0,0);
+  g.fillStyle='#fff';for(k=0;k<(wd?90:55);k++){g.globalAlpha=.15+rnd(k+.2)*.4;a=.6+rnd(k+.4);g.fillRect(rnd(k)*W,rnd(k+.6)*H*.6,a,a)}g.globalAlpha=1;
+  var cl=function(col,mx,sd,wn){for(a=-10,k=0;a<W+10;k++){b=W*(wd?.018:.035)+rnd(k+sd)*W*(wd?.03:.06);var h=mx*(.35+.65*rnd(k+sd+.5));g.fillStyle=col;g.fillRect(a,D-h,b+1,h+2);if(wn){g.fillStyle='#E8B45A';for(var u=D-h+4;u<D-5;u+=6)for(var z=a+3;z<a+b-3;z+=5)if(rnd(u*3.1+z*1.7)<.2){g.globalAlpha=.25+rnd(u+z)*.4;g.fillRect(z,u,1.6,2)}g.globalAlpha=1}a+=b}};
+  cl('#0C2226',H*.12,3,0);cl('#0D2A26',H*.075,40,1);
+  var px=W*(wd?.8:.77),ph=H*(wd?.2:.145),ln=wd?W*.2:W*.42,q;g.lineWidth=.8;g.strokeStyle='rgba(255,226,160,.42)';
+  for(k=1;k<=11;k++)for(q=-1;q<2;q+=2){g.beginPath();g.moveTo(px,D-ph*(.42+.55*k/11));g.lineTo(px+q*ln*k/11,D);g.stroke()}
+  g.fillStyle='#D9E3DC';g.beginPath();g.moveTo(px-2,D-ph*1.03);g.lineTo(px+2,D-ph*1.03);g.lineTo(px+5,D+3);g.lineTo(px-5,D+3);g.fill();
+  g.fillStyle='#04100F';g.fillRect(0,D+4,W,H-D);var w=g.createLinearGradient(0,D+4,0,H);w.addColorStop(0,'#12332D');w.addColorStop(1,'#050E0D');g.fillStyle=w;g.fillRect(0,D+9,W,H-D);
+  g.fillStyle='#07100F';for(a=W*.04;a<W;a+=W*(wd?.09:.19))g.fillRect(a,D+4,wd?8:6,12);
+  g.fillStyle='#2A3A36';g.fillRect(0,D,W,5);g.fillStyle='#566661';g.fillRect(0,D,W,1);
+  g.globalCompositeOperation='lighter';for(a=W*.02,k=0;a<W;a+=wd?46:30,k++){g.globalAlpha=.7;g.drawImage(SP.g,a-5,D-1,10,10);g.globalAlpha=.16;g.fillStyle='#FFC24A';g.fillRect(a-1,D+12,2,(H-D)*(.3+rnd(k)*.5))}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+ function truck(a,b){var L=tl,h=L*.27,y=D-L*.075,k;x.fillStyle='#F3F6F2';x.fillRect(a,y-h,L*.7,h);x.fillStyle='#0B8A35';x.beginPath();x.moveTo(a+L*.12,y-h);x.lineTo(a+L*.36,y-h);x.lineTo(a+L*.28,y);x.lineTo(a+L*.04,y);x.fill();
+  x.font='700 '+(h*.62)+'px '+FN;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0B5A25';x.fillText('HST',a+L*.52,y-h*.46);
+  x.fillStyle='#1B201B';x.fillRect(a,y,L*.96,L*.025);x.fillStyle='#0B8A35';x.beginPath();x.moveTo(a+L*.75,y);x.lineTo(a+L*.75,y-h*.95);x.lineTo(a+L*.9,y-h*.95);x.lineTo(a+L*.965,y-h*.5);x.lineTo(a+L*.97,y);x.fill();x.fillStyle='#FFE7AE';x.beginPath();x.moveTo(a+L*.85,y-h*.52);x.lineTo(a+L*.85,y-h*.84);x.lineTo(a+L*.895,y-h*.84);x.lineTo(a+L*.94,y-h*.52);x.fill();
+  x.fillStyle='#0A0D0B';[.08,.17,.26,.79,.9].forEach(function(w){x.beginPath();x.arc(a+L*w,y+L*.035,L*.036,0,7);x.fill()});
+  x.globalCompositeOperation='lighter';x.globalAlpha=.9;x.drawImage(SP.w,a+L*.97-L*.12,y-L*.13,L*.24,L*.24);var g=x.createLinearGradient(a+L,0,a+L*2.1,0);g.addColorStop(0,'rgba(255,236,185,.42)');g.addColorStop(1,'rgba(255,236,185,0)');x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.moveTo(a+L*.97,y-L*.03);x.lineTo(a+L*2.1,y-L*.12);x.lineTo(a+L*2.1,D+2);x.lineTo(a+L*.97,D+2);x.fill();x.globalAlpha=.8;x.drawImage(SP.r,a-L*.05,y-L*.07,L*.1,L*.1);
+  x.globalAlpha=.16;x.fillStyle='#FFE7AE';x.fillRect(a+L*.96,D+10,L*.05,(H-D)*.6);x.globalCompositeOperation='source-over';x.globalAlpha=1}
+ /* fireworks: every position is a function of the time, so a slow phone only skips frames */
+ var CY=['g','w','e','g','r'],t1=9;for(i=0;t1<26.6;i++){SH.push({t:t1,x:rnd(i+.11),y:rnd(i+.37),c:CY[i%5],k:i%4===3?'w':i%4===1?'r':'p',z:.85+rnd(i+.71)*.6});t1+=(t1>22?.24:.5)+rnd(i+.53)*.3}
+ function shell(s,t){var e=t-s.t,sx=W*(.1+.8*s.x),sy=H*(.06+(wd?.36:.4)*s.y),R=Math.min(W,H*.8)*(wd?.27:.34)*s.z,k,n=s.k==='w'?54:s.k==='r'?40:W>700?84:60;
+  if(e<0){var u=(e+.9)/.9,py=D-(D-sy)*(1-(1-u)*(1-u));x.globalAlpha=.8*(1-u*.5);x.drawImage(SP.w,sx-5,py-5,10,10);x.globalAlpha=.3;x.drawImage(SP.g,sx-2,py,4,34*(1-u)+6);return 0}
+  var life=s.k==='w'?3.1:2.3;if(e>life)return 0;var kk=s.k==='w'?1.7:2.6,gr=(s.k==='w'?.036:.03)*H,q=function(v,g){var f=1-Math.exp(-kk*v);return [f*R*g,v*v*gr]},al=e<.1?1:Math.pow(1-e/life,.8),e0=Math.max(0,e-(s.k==='w'?.42:.24));
+  if(e<.35){x.globalAlpha=(1-e/.35)*.7;x.drawImage(SP[s.c],sx-R,sy-R,R*2,R*2)}
+  x.strokeStyle=CL[s.c];x.lineWidth=W>700?2.2:1.7;x.globalAlpha=al;x.beginPath();var hd=[];
+  for(k=0;k<n;k++){var a=k*2.39996+s.x*9,g=s.k==='r'?1:Math.sqrt((k+.5)/n)*1.12,cs=Math.cos(a),sn=Math.sin(a)*(s.k==='r'?.55:1),f1=q(e,g),f0=q(e0,g),X=sx+cs*f1[0],Z=sy+sn*f1[0]+f1[1];x.moveTo(sx+cs*f0[0],sy+sn*f0[0]+f0[1]);x.lineTo(X,Z);if(k%2===0)hd.push(X,Z)}
+  x.stroke();var tw=e>life*.45;for(k=0;k<hd.length;k+=2){x.globalAlpha=al*Math.min(1,e*5)*(tw?.35+.65*Math.abs(Math.sin(t*17+k)):.9);x.drawImage(tw?SP.w:SP[s.c],hd[k]-7,hd[k+1]-7,14,14)}
+  return e<.5?(1-e/.5):0}
+ var T1=4.3,T2=5.1,T3=8.2,END=28.7,t0=0,step=1,slow=0,last=0,glow=0;
+ function draw(t){var i,p,e,al,q,X,Z,f;x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(bg,0,0,W,H);
+  if(glow>.02){x.globalCompositeOperation='lighter';x.globalAlpha=glow*.2;x.fillStyle='#FFD58A';x.fillRect(0,D+9,W,H-D);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  var sp=Math.max(W/11,46),gap=wd?W*.36:W*.86,n=Math.ceil(W/gap)+2,tot=n*gap;for(i=0;i<n;i++)truck(((t*sp+i*gap)%tot)-tl*1.6,i);
+  x.globalCompositeOperation='lighter';glow=0;for(i=0;i<SH.length;i++)if(t>SH[i].t-.9&&t<SH[i].t+3.2)glow=Math.max(glow,shell(SH[i],t));
+  var pu=sm((t-T1)/(T2-T1)),fl=Math.max(0,t-END),bs=t-T2,on=0;
+  if(t>T1&&t<T2+.5){on=t<T2?pu:1-(t-T2)/.5;q=fs*(.25+on*.9)*(t<T2?1:1.6);x.globalAlpha=Math.min(1,on);x.drawImage(SP.g,cx-q,cy-q,q*2,q*2);x.drawImage(SP.w,cx-q*.45,cy-q*.45,q*.9,q*.9);x.drawImage(SP.g,cx-q*1.8,cy-q*.06,q*3.6,q*.12)}
+  if(t>7.4){x.globalAlpha=sm((t-7.4)/1.4)*(1-Math.min(1,fl*1.6))*(.2+.03*Math.sin(t*2));x.font='700 '+fs+'px '+FN;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#FFB938';x.fillText(String(Y),cx,cy)}
+  for(i=0;i<P.length;i+=step){p=P[i];al=.7+.3*Math.sin(t*3+p.h);q=p.s;
+   if(t<T2){f=sm((t-.3-p.d*1.5)/1.5);if(f<=0)continue;X=p.x+(p.a[0]-p.x)*f+Math.sin(f*3.1416+p.h)*16*(1-f);Z=D+(p.a[1]-D)*f;al*=Math.min(1,f*4);if(pu>0){e=sm(pu*1.25-p.d*.25);X+=(cx-X)*e;Z+=(cy-Z)*e}}
+   else{f=1-Math.exp(-3*bs);e=(.25+p.e*.95)*Math.min(W*.5,H*.62);X=cx+Math.cos(p.h)*e*f;Z=cy+Math.sin(p.h)*e*f*.8+bs*bs*16;f=sm((bs-.55-p.d*.7)/1.75);X+=(p.b[0]-X)*f;Z+=(p.b[1]-Z)*f;if(f<1)q*=1.35-.35*f}
+   if(fl>0){e=Math.max(0,fl-p.d*.3);X+=Math.cos(p.h)*e*70;Z+=e*e*330;al*=Math.max(0,1-e*.9)}
+   if(al<.03)continue;x.globalAlpha=al;q*=fs/150*2.3;q=Math.max(2.6,Math.min(q,9));x.drawImage(SP[p.k],X-q,Z-q,q*2,q*2)}
+  x.globalCompositeOperation='source-over';x.globalAlpha=1}
+ window.__nyDraw=draw;
+ function go(){if(!o.parentNode)return;size();if(rm){o.classList.add('t');draw(9.6);ANV.tm=setTimeout(bye,14000);return}
+  setTimeout(function(){o.classList.add('t')},T3*1000);ANV.tm=setTimeout(bye,29100);
+  function tick(n){if(!o.parentNode||!ANV.on)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();draw((n-t0)/1000);ANV.raf=requestAnimationFrame(tick)}
+  ANV.raf=requestAnimationFrame(tick)}
+ var gone=0,once=function(){if(!gone){gone=1;go()}};try{document.fonts.load('700 40px "HST Cond"').then(once,once)}catch(e){once()}setTimeout(once,1500)}
+var ap0=anvPlay;anvPlay=function(tr,ny){return ny?nyPlay():ap0(tr,ny)};
 window.xmPlay=play;window.xmFall=fall;
 function typing(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
 function busy(){return typing()||document.hidden||document.documentElement.classList.contains('bt605')||!!document.getElementById('anvO')||!!document.getElementById('askO')||!!document.getElementById('siteO')||(document.getElementById('asO')&&document.getElementById('asO').offsetParent!==null)}
 function run(){try{if(window.MT_QA&&!window.__anvUI)return;var m=due();
- if(m!==mode){var was=mode;fall(m);if(m==='n'&&was==='x')nyR=1}
+ if(m!==mode){var was=mode;if(was==='e'&&m==='n')mode=m;else fall(m);if(m==='n'&&was)nyR=1}
  if(!m)return;var inn=typeof S!=='undefined'&&S&&S.pin;
  if(m==='x'&&inn&&!XP&&!window.VAS&&anvGet('hstXm')!=='2026b'&&!busy()){anvPut('hstXm','2026b');play()}
  if(nyR&&inn&&!busy()){nyR=0;close();ANV.chk=0}}catch(e){}}
