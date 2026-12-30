@@ -3374,7 +3374,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=623;
+window.HSTB=624;
 try{const s612=document.createElement('style');s612.textContent='.p:has(>.rlB){flex-wrap:wrap;row-gap:4px}.p:has(>.rlB)>.rlB{margin-left:auto}';document.head.appendChild(s612)}catch(e){}   /* 612 (19 Dec 2026): the "+2.5 h late report" tag pushed the board 15 px wider than the laptop screen – it now goes under the truck line */
 try{document.querySelectorAll('.lgFt').forEach(function(e){e.innerHTML=e.innerHTML.replace(/build \d+/,'build '+window.HSTB)})}catch(e){}   /* 612 (19 Dec 2026): the login page showed an old build number (it is drawn before this line) */
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
@@ -5359,7 +5359,7 @@ function play(){close(2);XP=1;var rm=!!(window.matchMedia&&matchMedia('(prefers-
   function tick(n){if(!o.parentNode)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();left();draw((n-t0)/1000);XR=requestAnimationFrame(tick)}
   XR=requestAnimationFrame(tick)}
  var gone=0,once=function(){if(!gone){gone=1;go()}};try{document.fonts.load('700 40px "HST Cond"').then(once,once)}catch(e){once()}setTimeout(once,1500)}
-/* 623 (Ali 30 Dec): the HST truck film (14.5 s). It never shares an opening with the New Year greeting: it waits for an opening at least 10 minutes after it, until 4 January, once per user on each device. It is loaded first and shown only when it can play to the end, so a slow line never shows an empty screen. Starts without sound (the phone allows sound only after a touch). */
+/* 623 (Ali 30 Dec): the HST truck film (14.5 s). It never shares an opening with the New Year greeting: it waits for an opening at least 10 minutes after it, until 4 January (624: or 4 days after the greeting for one who opens the app later), once per user on each device. It is loaded first and shown only when it can play to the end, so a slow line never shows an empty screen. Starts without sound (the phone allows sound only after a touch). */
 var FE=NY+4*864e5,FR=Date.now(),FL=0,FU='https:'+'\/\/hst-yard.github.io/media/new-year-2027.mp4';
 function seen(){if(!document.hidden)FR=Date.now()}
 document.addEventListener('visibilitychange',seen);window.addEventListener('focus',seen);
@@ -5377,7 +5377,7 @@ function film(tr){if(FL)return;FL=1;var rm=!!(window.matchMedia&&matchMedia('(pr
   if(!hold){var p=v.play();if(p&&p.catch)p.catch(function(){if(done||!o.parentNode)return;if(!v.muted){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){hold=1;lab()})}else{hold=1;lab()}})}
   var iv=setInterval(function(){if(!o.parentNode){clearInterval(iv);end()}},500)}
  v.oncanplaythrough=show;v.onerror=function(){if(done)return;if(o)bye();else end()};tm=setTimeout(end,60000);v.load()}
-function filmOk(){var n=Date.now(),a=Number(anvGet('hstNyAt'))||0;return n>=NY&&n<FE&&anvGet('hstNy')==='2027'&&anvGet('hstNyV')!=='2027'&&n-a>6e5}
+function filmOk(){var n=Date.now(),a=Number(anvGet('hstNyAt'))||0;return n>=NY&&n<Math.max(FE,a+4*864e5)&&anvGet('hstNy')==='2027'&&anvGet('hstNyV')!=='2027'&&n-a>6e5}
 var FT=0;function filmRun(){if(FL||!filmOk()||Date.now()-FR>45000||FT===FR)return;if(typeof S==='undefined'||!S||!S.pin||window.VAS||busy())return;FT=FR;film()}
 /* 616 (Ali 26 Dec): the New Year opening, 30 s. Night over the Lagos bridge: the lights of the trucks rise and write the old year, it closes into one spark, bursts, and the lights write the new year; fireworks until the end. Used for every New Year (nyDue), the anniversary keeps its own screen. */
 function nyPlay(){anvX();close(2);var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),now=Date.now(),Y=Number(anvYr(now))+(nyDue(now)?0:1);
