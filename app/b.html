@@ -3009,7 +3009,7 @@ function anvCheck(){if(document.getElementById('anvO'))return 0;const now=Date.n
  if(window.SUP===true&&anvGet('hstAnvT')!=='1'){anvPut('hstAnvT','1');anvPlay(1);return 2}
  if(window.SUP===true&&anvGet('hstNyT')!=='1'){anvPut('hstNyT','1');anvPlay(1,1);return 4}
  return 0}
-function anvX(){const o=document.getElementById('anvO');if(o)o.remove();try{cancelAnimationFrame(ANV.raf)}catch(e){}clearTimeout(ANV.tm);ANV.on=0}
+function anvX(){const o=document.getElementById('anvO');if(o){const v=o.querySelector('video');if(v)try{v.pause()}catch(e){}o.remove()}try{cancelAnimationFrame(ANV.raf)}catch(e){}clearTimeout(ANV.tm);ANV.on=0}
 function anvPlay(tr,ny){anvX();const now=Date.now(),MS=ny?30000:ANV.ms,y=ny?Number(anvYr(now))+(nyDue(now)?0:1):anvYears(now),rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  if(!document.getElementById('anvF')){const st=document.createElement('style');st.id='anvF';st.textContent='@font-face{font-family:"HST Cond";font-weight:700;font-display:swap;src:url(https:'+'\/\/hst-yard.github.io/f/bc700.woff2) format("woff2")}';document.head.appendChild(st)}
  document.body.insertAdjacentHTML('beforeend','<div id="anvO"'+(ny?' class="ny"':'')+' role="dialog" aria-label="'+(ny?'Happy New Year':'HST anniversary')+'" style="--ms:'+MS+'ms"><canvas id="anvC" aria-hidden="true"></canvas><div class="anvK"><img src="'+LGF+'" alt="HST – H. Safieddine Transport Ltd." onerror="this.style.display=\'none\'">'+(ny?'<div class="anvH">HAPPY NEW YEAR</div><div class="anvN nyN"><b id="anvY">'+(rm?y:y-1)+'</b></div><div class="anvD">Our '+nyOrd(y-1968)+' year on the road</div><p class="anvT"><b>Happy New Year, HST family.</b>Safe roads and a strong year ahead for every driver, mechanic and colleague.</p>'+(tr?'<div class="anvP">Preview – everyone sees this screen at the first opening in the first week of January</div>':''):'<div class="anvN"><b id="anvY">'+(rm?y:0)+'</b><span>YEARS<small>ON THE ROAD</small></span></div><div class="anvD">'+(tr?'Founded in Lagos on 16 September 1968':'16 September 1968 – 16 September '+anvYr(now))+'</div><p class="anvT"><b>Happy anniversary, HST family.</b>Thank you to every driver, mechanic and colleague who keeps our trucks moving.</p>'+(tr?'<div class="anvP">Preview – everyone sees this screen on 16 September</div>':''))+'<div class="anvB"><i></i></div><button type="button" class="btn" id="anvGo" onclick="anvX()">Continue</button></div></div>');
@@ -3036,8 +3036,8 @@ function anvPlay(tr,ny){anvX();const now=Date.now(),MS=ny?30000:ANV.ms,y=ny?Numb
   ANV.raf=requestAnimationFrame(tick)};
  ANV.raf=requestAnimationFrame(tick)}
 function setAnvHtml(){return '<div class="setS" id="setAnv"><h3>🎉 Celebrations</h3><div class="setMs"><button type="button" class="setM" onclick="anvPlay(1)">Show the anniversary now</button><button type="button" class="setM" onclick="anvPlay(1,1)">Show the New Year now</button></div><div class="muted setHint">The whole screen celebrates once for each user on each device: one minute every 16 September (HST was incorporated in Lagos on 16 September 1968) and 30 seconds at the first opening in the first week of January.</div></div>'}
-window.addEventListener('message',e=>{if(e.origin!=='https:'+'\/\/hst-yard.github.io')return;const d=e.data||{};if(d.hst==='kv'&&(d.k==='hstAnv'||d.k==='hstAnvT'||d.k==='hstNy'||d.k==='hstNyT')&&d.v)ANV.kv[d.k]=String(d.v)});
-try{if(window.top!==window)['hstAnv','hstAnvT','hstNy','hstNyT'].forEach(k=>window.top.postMessage({hst:'kv-get',k:k},'https:'+'\/\/hst-yard.github.io'))}catch(e){}
+window.addEventListener('message',e=>{if(e.origin!=='https:'+'\/\/hst-yard.github.io')return;const d=e.data||{};if(d.hst==='kv'&&/^hst(Anv|AnvT|Ny|NyT|Xm|NyAt|NyV)$/.test(d.k)&&d.v)ANV.kv[d.k]=String(d.v)});
+try{if(window.top!==window)['hstAnv','hstAnvT','hstNy','hstNyT','hstXm','hstNyAt','hstNyV'].forEach(k=>window.top.postMessage({hst:'kv-get',k:k},'https:'+'\/\/hst-yard.github.io'))}catch(e){}
 setInterval(()=>{try{if(window.MT_QA&&!window.__anvUI)return;if(typeof S==='undefined'||!S||!S.pin){ANV.chk=0;ANV.w=0;return}if(ANV.chk||window.VAS)return;if(typeof window.SUP!=='boolean'&&++ANV.w<7)return;if(document.getElementById('wnO')||document.getElementById('askO'))return;ANV.chk=1;anvCheck()}catch(e){}},1500);
 function setPplHtml(){return '<div class="setS" id="setPpl"><h3>🔔 Who gets which alert</h3><div class="setMs"><button type="button" class="setM" onclick="pplOpen()">Alert people</button></div><div class="muted setHint">The road breakdown owners, the 30 min and ready lists, the full summaries and the names the Control Room calls in the chat. Nothing changes until you save a list.</div></div>'}
 var PPD=null,PPB=0,PPK='',PPQ=0,PPS=[];
@@ -3374,7 +3374,7 @@ document.addEventListener('click',function(e){try{const b=e.target&&e.target.clo
 setInterval(function(){try{const c=document.getElementById('chat');if(c&&!c.classList.contains('hide'))dmBtn()}catch(e){}},3000);
 function gsBack571(){try{const e=document.getElementById('qq');if(!e)return;e.value='';e.classList.remove('sx547');clearTimeout(window.GST569);try{qqS()}catch(z){}gs569();try{e.blur()}catch(z){}}catch(e){}}
 /* build 572 (Ali 29 Nov 03:15-03:29): gate entries can never be saved twice from the phone queue · private chat like Team chat (date line, sent / read ticks, emoji, photo, video, file, voice note) · Copy and Forward on a message · real build number on the login page */
-window.HSTB=622;
+window.HSTB=623;
 try{const s612=document.createElement('style');s612.textContent='.p:has(>.rlB){flex-wrap:wrap;row-gap:4px}.p:has(>.rlB)>.rlB{margin-left:auto}';document.head.appendChild(s612)}catch(e){}   /* 612 (19 Dec 2026): the "+2.5 h late report" tag pushed the board 15 px wider than the laptop screen – it now goes under the truck line */
 try{document.querySelectorAll('.lgFt').forEach(function(e){e.innerHTML=e.innerHTML.replace(/build \d+/,'build '+window.HSTB)})}catch(e){}   /* 612 (19 Dec 2026): the login page showed an old build number (it is drawn before this line) */
 (function(){try{if(window.__lk599)return;window.__lk599=1;const c0=call;call=function(fn){const a=arguments,me=this;return c0.apply(me,a).catch(e=>{if(/Lock timeout/i.test(String((e&&e.message)||e)))return new Promise(r=>setTimeout(r,4000)).then(()=>c0.apply(me,a));throw e})}}catch(e){}})();
@@ -5281,68 +5281,104 @@ setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.pin){if(MF){if(!FLOCK
 #anvO.t #nyT>*{opacity:1;transform:none}#anvO.t #nyT b{transition-delay:.15s}#anvO.t #nyT span{transition-delay:.5s}#anvO.t #nyT small{transition-delay:.8s}
 #anvO.sh #nyT img{display:none}#anvO.sh #nyT small{font-size:13px;margin-top:4px;max-width:none}#anvO.sh #nyT span{margin-top:3px}
 @keyframes xmI{from{opacity:0}}
+#xmO:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(#04080F 0,#08131C 50%,#10241F 100%);opacity:0;transition:opacity 2.4s ease-in-out}
+#xmO.n:before{opacity:1}
+#xmC{font-variant-numeric:normal;font-feature-settings:normal}
+#xmT span{font-variant-numeric:tabular-nums}
+#xmO.t #xmT span{transition-delay:.25s}
+#anvO.xv{display:block;padding:0;background:#B6BBC0;color:#1B201B}
+#anvO.xv:before{display:none}
+#anvO.xv.out{opacity:0;transition:opacity .9s ease-in;pointer-events:none;animation:none}
+#anvO.xv video{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+#nvB{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;gap:8px}
+#nvB button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(27,32,27,.82);color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 @media print{#xmF,#xmO{display:none!important}}
 @media(prefers-reduced-motion:reduce){#xmF{display:none}#xmO,#xmT>*{animation:none;transition:none}}
 </style>
 <script>
-/* 614, 615 (Ali 26 Dec): Christmas opening (15 s, Christmas only) once per user on each device, then light falling stars and ornaments in the whole app until 30 December, New Year ribbons and small fireworks from 31 December; at 00:00 on 1 January (Lagos) the open pages change to Happy New Year. Stops by itself after 1 January 2027. */
+/* 614-623: year end in the app. From 30 December (623) the Christmas part is over: one opening per user on each device where the lights of the tree let go and write the new year, then New Year ribbons and small fireworks. At 00:00 on 1 January (Lagos) the open pages show Happy New Year (nyPlay); the HST truck film comes alone, once, at a later opening until 4 January. The falling layer stops after 1 January 2027. */
 (function(){
-var T0=Date.UTC(2026,11,24)-36e5,NE=Date.UTC(2026,11,31)-36e5,NY=Date.UTC(2027,0,1)-36e5,END=NY+864e5,G='#E9A92B',mode='',XR=0,XT=[],XP=0,nyR=0;
-function due(ms){ms=ms||Date.now();return ms>=T0&&ms<NE?'x':ms>=NE&&ms<NY?'e':ms>=NY&&ms<END?'n':''}
-var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F0B63A" d="M12 1l3.2 7.3 7.9.8-5.9 5.3 1.7 7.8L12 18.1l-6.9 4.1 1.7-7.8L.9 9.1l7.9-.8z"/><path fill="#C9871A" d="M12 1v17.1l-6.9 4.1 1.7-7.8L12 12 .9 9.1l7.9-.8zM12 12l11.1-2.9-5.9 5.3z" opacity=".55"/></svg>',
- GL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E9A92B" d="M12 0c.9 7.6 3.4 11.1 12 12-8.6.9-11.1 4.4-12 12-.9-7.6-3.4-11.1-12-12 8.6-.9 11.1-4.4 12-12z"/></svg>';
-function ball(c,d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#C9871A" stroke-width="1.3" d="M12 4.200a1.7 1.7 0 1 1 .1 0"/><rect x="9.7" y="3.6" width="4.6" height="3" rx=".8" fill="#E9A92B"/><circle cx="12" cy="14.6" r="8.6" fill="'+c+'"/><path fill="'+d+'" d="M20.6 14.600a8.6 8.6 0 0 1-15.4 5.300c6 1.7 12.3-1.3 14-8.7.9 1 1.4 2.2 1.4 3.400z"/><ellipse cx="8.9" cy="11.2" rx="2.2" ry="1.5" fill="#fff" opacity=".65" transform="rotate(-35 8.9 11.2)"/></svg>'}
-var XM=[[STAR,''],[ball('#C9302C','#9B2A22'),'b'],[GL,''],[STAR,''],[ball('#0B8A35','#067327'),'b'],[GL,'']];
+var T0=Date.UTC(2026,11,24)-36e5,NY=Date.UTC(2027,0,1)-36e5,END=NY+864e5,G='#E9A92B',mode='',XR=0,XT=[],XP=0,nyR=0;
+function due(ms){ms=ms||Date.now();return ms>=T0&&ms<NY?'e':ms>=NY&&ms<END?'n':''}
+var GL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E9A92B" d="M12 0c.9 7.6 3.4 11.1 12 12-8.6.9-11.1 4.4-12 12-.9-7.6-3.4-11.1-12-12 8.6-.9 11.1-4.4 12-12z"/></svg>';
 function bar(c){return '<u style="background:'+c+'"></u>'}
 var CURL=function(a,b){return '<svg viewBox="0 0 24 48" style="height:200%" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="'+a+'" d="M5 3c10 1 16 5 14 9"/><path stroke="'+b+'" d="M19 12c-2 4-14 3-14 8"/><path stroke="'+a+'" d="M5 20c0 5 14 4 14 9"/><path stroke="'+b+'" d="M19 29c0 5-14 4-14 9"/><path stroke="'+a+'" d="M5 38c0 4 6 5 11 6"/></g></svg>'},
  BLOOM=function(a,b){var h='',k;for(k=0;k<12;k++)h+='<path stroke="'+(k%2?b:a)+'" stroke-width="'+(k%2?1.3:1.7)+'" d="M12 '+(k%2?8:7)+'V'+(k%2?3.6:1.4)+'" transform="rotate('+k*30+' 12 12)"/>';return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round">'+h+'</g><circle cx="12" cy="12" r="1.7" fill="'+a+'"/></svg>'},
  YR='<svg viewBox="0 0 44 24" style="width:183%" aria-hidden="true"><path fill="#E9A92B" d="M7 2h36l-6 20H1z"/><path fill="#C9871A" d="M1.9 19h36L37 22H1z"/><text x="22" y="17.6" text-anchor="middle" font-family="HST Cond,Arial Narrow,sans-serif" font-weight="700" font-size="16" fill="#1B201B">2027</text></svg>';
-/* from 31 December: ribbons, small fireworks and the new year in gold instead of the Christmas ornaments */
+/* ribbons, small fireworks and the new year in gold */
 var NW=[[CURL('#E9A92B','#B97A12'),'b'],[BLOOM('#C9302C','#E9A92B'),''],[YR,'b'],[CURL('#0B8A35','#065A1F'),'b'],[BLOOM('#E08F12','#067327'),''],[bar('#E9A92B'),''],[GL,''],[CURL('#C9302C','#8E211E'),'b'],[bar('#2E9B57'),'']];
 /* the falling layer: only transforms, so the phone moves it without redrawing the page */
 function fall(m){var o=document.getElementById('xmF');if(o)o.remove();mode=m;if(!m)return;
- var w=window.innerWidth,n=w>=1100?24:w>=700?18:11,K=m==='x'?XM:NW,h='';
+ var w=window.innerWidth,n=w>=1100?24:w>=700?18:11,K=NW,h='';
  for(var i=0;i<n;i++){var k=K[i%K.length],gl=k[0]===GL,s=(gl?11:14)+Math.random()*(w>=700?9:6),d=15+Math.random()*11,x=((i*7)%n+.15+Math.random()*.7)/n*100;
   h+='<i class="'+k[1]+'" style="--x:'+x.toFixed(1)+'%;--s:'+s.toFixed(1)+'px;--o:'+(.62+Math.random()*.28).toFixed(2)+';--d:'+d.toFixed(1)+'s;--w:-'+(Math.random()*d).toFixed(1)+'s;--a:'+((Math.random()<.5?-1:1)*(12+Math.random()*26)).toFixed(0)+'px">'+k[0]+'</i>'}
  o=document.createElement('div');o.id='xmF';o.setAttribute('aria-hidden','true');o.innerHTML=h;document.body.appendChild(o)}
 function close(fast){var o=document.getElementById('xmO');XT.forEach(clearTimeout);XT=[];if(!o)return;if(fast!==2)o.classList.add('out');setTimeout(function(){cancelAnimationFrame(XR);o.remove();XP=0},fast===2?0:900)}
 function dot(c){var v=document.createElement('canvas');v.width=v.height=64;var x=v.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.16,c);g.addColorStop(.42,c+'55');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,64,64);return v}
-/* the opening: a tree of light is drawn from the ground up, the star lights, the greeting comes in, then the lights let go and fall into the app */
+/* 623 (Ali 30 Dec): from Christmas to the New Year, 12 s. The tree of light stands lit, its lights let go, turn round and write the new year in gold, with the time left until midnight. A tap closes it. */
 function play(){close(2);XP=1;var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
- var o=document.createElement('div');o.id='xmO';o.setAttribute('role','dialog');o.setAttribute('aria-label','Merry Christmas');
- o.innerHTML='<canvas id="xmC" aria-hidden="true"></canvas><div id="xmT"><img alt="HST"><b>Merry Christmas</b><small>To every driver, mechanic and colleague of the HST family.</small></div>';
+ var o=document.createElement('div');o.id='xmO';o.setAttribute('role','dialog');o.setAttribute('aria-label','2027 is almost here');
+ o.innerHTML='<canvas id="xmC" aria-hidden="true"></canvas><div id="xmT"><img alt="HST"><b>2027 is almost here</b><span></span><small>Thank you to every driver, mechanic and colleague of the HST family for your work in 2026.</small></div>';
  var im=o.querySelector('img');im.onerror=function(){im.style.display='none'};im.src='https:'+'\/\/hst-yard.github.io/logo-full-white.png';
- try{if(typeof document.fonts!=='undefined')document.fonts.load('700 40px "HST Cond"')}catch(e){}
  if(!document.getElementById('anvF')){var st=document.createElement('style');st.id='anvF';st.textContent='@font-face{font-family:"HST Cond";font-weight:700;font-display:swap;src:url(https:'+'\/\/hst-yard.github.io/f/bc700.woff2) format("woff2")}';document.head.appendChild(st)}
  document.body.appendChild(o);o.addEventListener('click',function(){close()});
- var c=o.querySelector('canvas'),x=c.getContext('2d'),W=0,H=0,cx=0,by=0,th=0,tr=0;
- function size(){var r=Math.min(2,window.devicePixelRatio||1);W=o.clientWidth;H=o.clientHeight;c.width=Math.round(W*r);c.height=Math.round(H*r);x.setTransform(r,0,0,r,0,0);
-  var wide=W>H*1.15;o.classList.toggle('w',wide);if(wide){cx=W*.27;by=H*.86;th=H*.68}else{var tt=document.getElementById('xmT').offsetHeight;cx=W/2;by=H-tt-Math.max(H*.06,22)-H*.05;th=Math.min(by-H*.12,W*1.25)}
-  tr=Math.min(th*.4,(wide?W*.22:W*.4));o.style.setProperty('--cx',(cx/W*100)+'%')}
- size();
- var SP={g:dot('#FFC24A'),w:dot('#FFF1CF'),e:dot('#35C566'),r:dot('#FF5A4E')},P=[],N=W>700?620:400,i,u,k;
- for(i=0;i<N;i++){k=i/N;if(k<.42){u=k/.42;P.push({u:u,a:u*Math.PI*2*5.5,r:1,s:3.2+Math.random()*2.2,c:'g',f:Math.random()*6.3})}
-  else{u=1-Math.sqrt(Math.random());P.push({u:u,a:Math.random()*6.283,r:.35+Math.random()*.6,s:k>.93?9+Math.random()*4:2.2+Math.random()*3,c:k>.93?(i%2?'r':'w'):(Math.random()<.78?'e':'w'),f:Math.random()*6.3})}}
- for(i=0;i<P.length;i++){P[i].vx=(Math.random()-.5)*1.4;P[i].dl=Math.random()*.5}
- var S0=[];for(i=0;i<(W>700?70:40);i++)S0.push([Math.random(),Math.random()*.9,.6+Math.random()*1.3,Math.random()*6.3]);
+ var c=o.querySelector('canvas'),x=c.getContext('2d'),sp=o.querySelector('span'),W=0,H=0,cx=0,by=0,th=0,tr=0,fs=0,cy=0,FN='',P=[],S0=[],i,LF='';
+ var SP={g:dot('#FFC24A'),w:dot('#FFF1CF'),e:dot('#35C566'),r:dot('#FF5A4E')};
  function sm(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
- var LET=13.4,t0=0,step=1,slow=0,last=0;
- function draw(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(var i=0;i<S0.length;i++){var s=S0[i];x.globalAlpha=.18+.22*Math.sin(t*1.3+s[3]);if(x.globalAlpha>0&&x.globalAlpha<.45)x.fillRect(s[0]*W,s[1]*H,s[2],s[2])}
-  var gr=sm(t/4.4),rot=t*.75,fl=Math.max(0,t-LET);x.globalCompositeOperation='lighter';
-  if(gr>.02){x.globalAlpha=.32*gr*(1-Math.min(1,fl*1.6));x.drawImage(SP.e,cx-tr*1.7,by-tr*.32,tr*3.4,tr*.64)}
-  for(i=0;i<P.length;i+=step){var p=P[i],on=sm((gr*1.12-p.u)/.1);if(on<=0)continue;var R=tr*(1-p.u)*p.r,a=p.a+rot,z=Math.sin(a),px=cx+Math.cos(a)*R,py=by-p.u*th+z*R*.2,al=(z*.32+.68)*on*(.72+.28*Math.sin(t*3.2+p.f)),q=p.s*(1+z*.28);
-   if(fl>0){var g=Math.max(0,fl-p.dl);px+=p.vx*g*120;py+=g*g*300-g*50;al*=Math.max(0,1-g*.75)}
-   if(al<=.02)continue;x.globalAlpha=al;q*=2.6;x.drawImage(SP[p.c],px-q,py-q,q*2,q*2)}
-  if(t<4.6&&gr>.01){var hu=Math.min(1,gr*1.05),ha=hu*Math.PI*11+rot,hx=cx+Math.cos(ha)*tr*(1-hu),hy=by-hu*th+Math.sin(ha)*tr*(1-hu)*.2;x.globalAlpha=1;x.drawImage(SP.w,hx-26,hy-26,52,52)}
-  if(t>5){var fo=Math.min(1,(t-5)/1.5)*(1-Math.min(1,fl*1.6));for(i=0;i<22;i++){var kk=(t*.13+i*.618)%1,sx=cx+Math.sin(i*2.4)*tr*(.15+1.15*kk)+Math.sin(t*1.1+i)*7,yy=by-th*(1.04-kk*1.04);x.globalAlpha=fo*.8*Math.sin(kk*Math.PI);x.drawImage(i%3?SP.g:SP.w,sx-9,yy-9,18,18)}}
-  var st=sm((t-4.1)/.6);if(st>0){var pu=(1+.06*Math.sin(t*3))*st,sy=by-th-tr*.1,L=tr*.95*pu,fa=1-Math.min(1,fl*1.4);x.globalAlpha=.85*fa;x.drawImage(SP.g,cx-L,sy-L,L*2,L*2);x.globalAlpha=.75*fa;x.drawImage(SP.w,cx-L*1.25,sy-L*.045,L*2.5,L*.09);x.drawImage(SP.w,cx-L*.045,sy-L*1.1,L*.09,L*2.2);
-   x.globalCompositeOperation='source-over';x.globalAlpha=fa;x.fillStyle='#FFE3A0';x.beginPath();var ro=tr*.17*pu;for(i=0;i<10;i++){var an=-Math.PI/2+i*Math.PI/5,rr=i%2?ro*.45:ro;x[i?'lineTo':'moveTo'](cx+Math.cos(an)*rr,sy+Math.sin(an)*rr)}x.closePath();x.fill()}
+ function rnd(n){var v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+ function left(){var s=Math.max(0,Math.floor((NY-Date.now())/1000)),z=function(n){return(n<10?'0':'')+n},v='New Year in '+z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60);if(v!==LF){LF=v;sp.textContent=v}return s}
+ left();
+ function size(){FN='"Arial Narrow",system-ui,sans-serif';try{if(document.fonts.check('700 40px "HST Cond"'))FN='"HST Cond",'+FN}catch(e){}
+  var r=Math.min(2,window.devicePixelRatio||1);W=o.clientWidth;H=o.clientHeight;c.width=Math.round(W*r);c.height=Math.round(H*r);x.setTransform(r,0,0,r,0,0);
+  var wide=W>H*1.15;o.classList.toggle('w',wide);if(wide){cx=W*.27;by=H*.86;th=H*.68}else{var tt=document.getElementById('xmT').offsetHeight;cx=W/2;by=H-tt-Math.max(H*.06,22)-H*.05;th=Math.min(by-H*.12,W*1.25)}
+  tr=Math.min(th*.4,(wide?W*.22:W*.4));o.style.setProperty('--cx',(cx/W*100)+'%');fs=Math.min(th*.75,wide?W*.23:W*.5);cy=by-th*.5;
+  /* where each light stands in the new year */
+  var N=W>700?620:420,v=document.createElement('canvas'),g=v.getContext('2d'),q=[],k,a,b;v.width=Math.ceil(fs*2.6);v.height=Math.ceil(fs*1.1);g.font='700 '+fs+'px '+FN;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('2027',v.width/2,v.height/2);
+  var d=g.getImageData(0,0,v.width,v.height).data,ar=0;for(k=3;k<d.length;k+=4)if(d[k]>128)ar++;var gp=Math.max(2,Math.sqrt(ar/N));
+  for(b=gp/2;b<v.height;b+=gp)for(a=gp/2;a<v.width;a+=gp)if(d[((b|0)*v.width+(a|0))*4+3]>128)q.push([a-v.width/2+cx,b-v.height/2+cy]);
+  for(k=q.length-1;k>0;k--){a=(rnd(k+7)*(k+1))|0;b=q[k];q[k]=q[a];q[a]=b}
+  P=[];for(i=0;i<q.length;i++){k=i/q.length;var p={b:q[i],f:rnd(i+.2)*6.3,d:rnd(i+.4),h:rnd(i+.6)*6.283};if(k<.42){p.u=k/.42;p.a=p.u*Math.PI*11;p.r=1;p.s=3.2+rnd(i)*2.2;p.c='g'}else{p.u=1-Math.sqrt(rnd(i+.1));p.a=rnd(i+.3)*6.283;p.r=.35+rnd(i+.5)*.6;p.s=k>.93?9+rnd(i)*4:2.2+rnd(i)*3;p.c=k>.93?(i%2?'r':'w'):(rnd(i+.7)<.78?'e':'w')}P.push(p)}
+  S0=[];for(i=0;i<(W>700?70:40);i++)S0.push([rnd(i+.15),rnd(i+.35)*.9,.6+rnd(i+.55)*1.3,rnd(i+.75)*6.3])}
+ var GO=2.2,LET=11.2,t0=0,step=1,slow=0,last=0;
+ function draw(t){x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.fillStyle='#fff';for(var i=0;i<S0.length;i++){var s=S0[i],m=.18+.22*Math.sin(t*1.3+s[3]);if(m>0){x.globalAlpha=m;x.fillRect(s[0]*W,s[1]*H,s[2],s[2])}}
+  var rot=1.6+t*.75,fl=Math.max(0,t-LET),lv=1-sm((t-GO)/1.1);x.globalCompositeOperation='lighter';
+  if(lv>0){x.globalAlpha=.32*lv;x.drawImage(SP.e,cx-tr*1.7,by-tr*.32,tr*3.4,tr*.64)}
+  /* the star goes up and opens over the new year */
+  var up=sm((t-GO)/1.5),sa=1-sm((t-GO-1.1)/1.2);if(sa>0){var pu=1+.06*Math.sin(t*3)+up*1.3,sy=by-th-tr*.1+(cy-(by-th-tr*.1))*up,L=tr*.95*pu;x.globalAlpha=.85*sa;x.drawImage(SP.g,cx-L,sy-L,L*2,L*2);x.globalAlpha=.75*sa;x.drawImage(SP.w,cx-L*1.25,sy-L*.045,L*2.5,L*.09);x.drawImage(SP.w,cx-L*.045,sy-L*1.1,L*.09,L*2.2);
+   x.globalCompositeOperation='source-over';x.globalAlpha=sa*(1-up);x.fillStyle='#FFE3A0';x.beginPath();var ro=tr*.17;for(i=0;i<10;i++){var an=-Math.PI/2+i*Math.PI/5,rr=i%2?ro*.45:ro;x[i?'lineTo':'moveTo'](cx+Math.cos(an)*rr,sy+Math.sin(an)*rr)}x.closePath();x.fill();x.globalCompositeOperation='lighter'}
+  if(t>5){x.globalAlpha=sm((t-5)/1.2)*(1-Math.min(1,fl*1.6))*(.24+.03*Math.sin(t*2));x.font='700 '+fs+'px '+FN;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#FFB938';x.fillText('2027',cx,cy)}
+  for(i=0;i<P.length;i+=step){var p=P[i],R=tr*(1-p.u)*p.r,a=p.a+rot,z=Math.sin(a),px=cx+Math.cos(a)*R,py=by-p.u*th+z*R*.2,al=(z*.32+.68)*(.72+.28*Math.sin(t*3.2+p.f)),q=p.s*(1+z*.28)*2.6,e=sm((t-GO-p.d*.9)/2.3),k=p.c;
+   if(e>0){var w=Math.sin(e*Math.PI)*Math.min(W*.3,H*.24),aa=p.h+e*4.5;px+=(p.b[0]-px)*e+Math.cos(aa)*w;py+=(p.b[1]-py)*e+Math.sin(aa)*w*.8;al+=(.72+.28*Math.sin(t*3+p.f)-al)*e;q+=(Math.max(3.4,Math.min(fs*.045,9))-q)*e;if(e>.55&&k!=='w')k='g'}
+   if(fl>0){var g=Math.max(0,fl-p.d*.3);px+=Math.cos(p.h)*g*70;py+=g*g*330;al*=Math.max(0,1-g*.9)}
+   if(al<=.02)continue;x.globalAlpha=Math.min(1,al);x.drawImage(SP[k],px-q,py-q,q*2,q*2)}
   x.globalCompositeOperation='source-over';x.globalAlpha=1}
  window.__xmDraw=draw;
- if(rm){o.classList.add('t');draw(7);XT.push(setTimeout(function(){close()},5000));return}
- XT.push(setTimeout(function(){o.classList.add('t')},4200));XT.push(setTimeout(function(){close()},LET*1000+700));
- function tick(n){if(!o.parentNode)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();draw((n-t0)/1000);XR=requestAnimationFrame(tick)}
- XR=requestAnimationFrame(tick)}
+ function go(){if(!o.parentNode)return;size();
+  if(rm){o.classList.add('n');o.classList.add('t');draw(8);XT.push(setInterval(left,500));XT.push(setTimeout(function(){close()},8000));return}
+  XT.push(setTimeout(function(){o.classList.add('n')},GO*1000));XT.push(setTimeout(function(){o.classList.add('t')},5200));XT.push(setTimeout(function(){close()},LET*1000+700));
+  function tick(n){if(!o.parentNode)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();left();draw((n-t0)/1000);XR=requestAnimationFrame(tick)}
+  XR=requestAnimationFrame(tick)}
+ var gone=0,once=function(){if(!gone){gone=1;go()}};try{document.fonts.load('700 40px "HST Cond"').then(once,once)}catch(e){once()}setTimeout(once,1500)}
+/* 623 (Ali 30 Dec): the HST truck film (14.5 s). It never shares an opening with the New Year greeting: it waits for an opening at least 10 minutes after it, until 4 January, once per user on each device. It is loaded first and shown only when it can play to the end, so a slow line never shows an empty screen. Starts without sound (the phone allows sound only after a touch). */
+var FE=NY+4*864e5,FR=Date.now(),FL=0,FU='https:'+'\/\/hst-yard.github.io/media/new-year-2027.mp4';
+function seen(){if(!document.hidden)FR=Date.now()}
+document.addEventListener('visibilitychange',seen);window.addEventListener('focus',seen);
+function film(tr){if(FL)return;FL=1;var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),v=document.createElement('video'),o=null,tm=0,done=0;
+ v.muted=!tr;v.defaultMuted=!tr;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=FU;
+ function end(){if(done)return;done=1;FL=0;clearTimeout(tm);v.removeAttribute('src');try{v.load()}catch(e){}}
+ function bye(){if(!o||!o.parentNode||o.classList.contains('out'))return;o.classList.add('out');try{v.pause()}catch(e){}setTimeout(function(){if(o.parentNode)anvX();end()},900)}
+ function show(){if(done||o)return;if(!tr&&(!filmOk()||busy()||document.getElementById('wnO'))){end();return}
+  clearTimeout(tm);anvX();close(2);if(!tr)anvPut('hstNyV','2027');
+  o=document.createElement('div');o.id='anvO';o.className='xv';o.setAttribute('role','dialog');o.setAttribute('aria-label','Happy New Year 2027');o.appendChild(v);
+  var b=document.createElement('div');b.id='nvB';b.innerHTML='<button type="button"></button><button type="button">Close</button>';o.appendChild(b);document.body.appendChild(o);ANV.on=1;
+  var s=b.firstChild,hold=rm&&!tr,lab=function(){s.textContent=hold?'Play':v.muted?'Sound on':'Sound off'};lab();
+  s.onclick=function(){if(hold){hold=0;v.muted=false;v.play()}else v.muted=!v.muted;lab()};b.lastChild.onclick=bye;
+  v.onended=function(){setTimeout(bye,1200)};
+  if(!hold){var p=v.play();if(p&&p.catch)p.catch(function(){if(done||!o.parentNode)return;if(!v.muted){v.muted=true;lab();var p2=v.play();if(p2&&p2.catch)p2.catch(function(){hold=1;lab()})}else{hold=1;lab()}})}
+  var iv=setInterval(function(){if(!o.parentNode){clearInterval(iv);end()}},500)}
+ v.oncanplaythrough=show;v.onerror=function(){if(done)return;if(o)bye();else end()};tm=setTimeout(end,60000);v.load()}
+function filmOk(){var n=Date.now(),a=Number(anvGet('hstNyAt'))||0;return n>=NY&&n<FE&&anvGet('hstNy')==='2027'&&anvGet('hstNyV')!=='2027'&&n-a>6e5}
+var FT=0;function filmRun(){if(FL||!filmOk()||Date.now()-FR>45000||FT===FR)return;if(typeof S==='undefined'||!S||!S.pin||window.VAS||busy())return;FT=FR;film()}
 /* 616 (Ali 26 Dec): the New Year opening, 30 s. Night over the Lagos bridge: the lights of the trucks rise and write the old year, it closes into one spark, bursts, and the lights write the new year; fireworks until the end. Used for every New Year (nyDue), the anniversary keeps its own screen. */
 function nyPlay(){anvX();close(2);var rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),now=Date.now(),Y=Number(anvYr(now))+(nyDue(now)?0:1);
  var o=document.createElement('div');o.id='anvO';o.className='xn';o.setAttribute('role','dialog');o.setAttribute('aria-label','Happy New Year '+Y);
@@ -5416,18 +5452,18 @@ function nyPlay(){anvX();close(2);var rm=!!(window.matchMedia&&matchMedia('(pref
   function tick(n){if(!o.parentNode||!ANV.on)return;if(!t0)t0=last=n;var dt=n-last;last=n;if(dt>34&&dt<400){if(++slow>14&&step<3){step++;slow=0}}else if(slow>0)slow-=.5;if(o.clientWidth!==W||o.clientHeight!==H)size();draw((n-t0)/1000);ANV.raf=requestAnimationFrame(tick)}
   ANV.raf=requestAnimationFrame(tick)}
  var gone=0,once=function(){if(!gone){gone=1;go()}};try{document.fonts.load('700 40px "HST Cond"').then(once,once)}catch(e){once()}setTimeout(once,1500)}
-var ap0=anvPlay;anvPlay=function(tr,ny){return ny?nyPlay():ap0(tr,ny)};
-window.xmPlay=play;window.xmFall=fall;
+var ap0=anvPlay;anvPlay=function(tr,ny){if(ny&&!tr)anvPut('hstNyAt',String(Date.now()));return ny?nyPlay():ap0(tr,ny)};
+window.xmPlay=play;window.nyFilm=film;window.xmFall=fall;
 function typing(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
 function busy(){return typing()||document.hidden||document.documentElement.classList.contains('bt605')||!!document.getElementById('anvO')||!!document.getElementById('askO')||!!document.getElementById('siteO')||(document.getElementById('asO')&&document.getElementById('asO').offsetParent!==null)}
-function run(){try{if(window.MT_QA&&!window.__anvUI)return;var m=due();
+function run(){try{if(window.MT_QA&&!window.__anvUI)return;filmRun();var m=due();
  if(m!==mode){var was=mode;if(was==='e'&&m==='n')mode=m;else fall(m);if(m==='n'&&was)nyR=1}
  if(!m)return;var inn=typeof S!=='undefined'&&S&&S.pin;
- if(m==='x'&&inn&&!XP&&!window.VAS&&anvGet('hstXm')!=='2026b'&&!busy()){anvPut('hstXm','2026b');play()}
+ if(m==='e'&&inn&&!XP&&!window.VAS&&anvGet('hstXm')!=='2026n'&&NY-Date.now()>3e4&&!busy()){anvPut('hstXm','2026n');play()}
  if(nyR&&inn&&!busy()){nyR=0;close();ANV.chk=0}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setInterval(run,1000);
-var sa=setAnvHtml;setAnvHtml=function(){var h=sa.apply(this,arguments);return due()==='x'?h.replace('<div class="setMs">','<div class="setMs"><button type="button" class="setM" onclick="xmPlay()">Show the Christmas opening now</button>'):h};
+var sa=setAnvHtml;setAnvHtml=function(){var h=sa.apply(this,arguments);return Date.now()<FE?h.replace('</div>','<button type="button" class="setM" onclick="nyFilm(1)">Show the New Year truck video now</button>'+(due()==='e'?'<button type="button" class="setM" onclick="xmPlay()">Show Christmas turning into 2027</button>':'')+'</div>'):h};
 })();
 </script>
 </body>
